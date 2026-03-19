@@ -41,6 +41,7 @@ This is the working backlog for turning `kiosk` into a stable, releasable WeeWX 
 - [ ] Optional dark/light or high-contrast readability presets for distance viewing.
 - [ ] Optional narrower/smaller-layout variant for tablets.
 - [ ] Optional health/status panel for stale source data detection.
+- [ ] Optional TV/EPG panel: a separate, clearly optional "What's on TV?" carousel view that does not complicate the core weather-only install.
 
 ## Definition of done for each release
 

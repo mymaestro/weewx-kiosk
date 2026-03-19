@@ -17,6 +17,8 @@ This is not an aircraft cockpit and it is not a dense history dashboard. `kiosk`
 
 ![High/low and forecast view](hilow.png)
 
+![Forecast panel](forecast.png)
+
 ## What it generates
 - `index.html` (dashboard page)
 - `assets/weather.json`
