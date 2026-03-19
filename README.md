@@ -1,6 +1,21 @@
-# kiosk (a big weather display that you can see from far away)
+# kiosk
 
-This repository is set up as a WeeWX skin.
+A WeeWX skin for a big-screen weather display you can read from across the room.
+
+This is not an aircraft cockpit and it is not a dense history dashboard. `kiosk` is intentionally simple: it runs in a browser in kiosk mode, rotates through a small number of views using the Bootstrap carousel, and keeps the most important weather information front and center with very large numbers.
+
+## What makes it different
+- Built for fullscreen browser display in kiosk mode.
+- Shows a few focused panels instead of packing everything onto one page.
+- Prioritizes current conditions and forecast readability over dense instrumentation.
+- Uses large typography for temperature, wind, pressure, rain, and forecast values.
+- Generates the JSON it needs directly from WeeWX templates.
+
+## Screenshots
+
+![Main kiosk display](kiosk.png)
+
+![High/low and forecast view](hilow.png)
 
 ## What it generates
 - `index.html` (dashboard page)
@@ -45,6 +60,10 @@ Defaults are already provided in `skin.conf`, so this section is optional.
 
 ## Notes
 - Forecast output depends on your forecast extension providing `$forecast` variables used by `assets/forecast.json.tmpl`.
+
+## Project planning and QA
+- See `TODO.md` for the prioritized backlog.
+- See `TESTING.md` for the manual test plan and release gate checklist.
 
 ## License
 Apache 2.0
