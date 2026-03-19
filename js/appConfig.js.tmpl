@@ -1,0 +1,22 @@
+#errorCatcher Echo
+#encoding UTF-8
+#set $weather_data_url = 'assets/weather.json'
+#set $curves_data_url = 'assets/curves.json'
+#set $forecast_data_url = 'assets/forecast.json'
+#if $varExists('Extras.weather_data_url')
+#set $weather_data_url = $Extras.weather_data_url
+#end if
+#if $varExists('Extras.curves_data_url')
+#set $curves_data_url = $Extras.curves_data_url
+#end if
+#if $varExists('Extras.forecast_data_url')
+#set $forecast_data_url = $Extras.forecast_data_url
+#end if
+
+const appConfig = {
+    weatherDataUrl: "$weather_data_url",
+    curvesJsonUrl: "$curves_data_url",
+    forecastJsonUrl: "$forecast_data_url"
+};
+
+window.appConfig = appConfig;

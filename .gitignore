@@ -1,0 +1,9 @@
+# Generated weather data output
+assets/*.json
+
+# Generated runtime config
+js/appConfig.js
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
