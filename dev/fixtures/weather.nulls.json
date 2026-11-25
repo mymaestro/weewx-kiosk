@@ -1,0 +1,63 @@
+{
+  "stationInfo": {
+    "stationType": "Vantage Pro2",
+    "stationCity": "Austin, TX",
+    "stationState": "",
+    "stationElevation": "165 feet",
+    "stationLatitude": "30 16' N",
+    "stationLongitude": "97 44' W"
+  },
+  "current": {
+    "datetime": 1795595614,
+    "feelslike": null,
+    "temperature": null,
+    "temptrend": null,
+    "temperature2": null,
+    "wind_chill": null,
+    "humidity": null,
+    "humidity2": null,
+    "heat_index": null,
+    "wind_direction": "N/A",
+    "wind_direction_degrees": null,
+    "wind_speed": null,
+    "gust_speed": null,
+    "gust_direction_degrees": null,
+    "dewpoint": null,
+    "barometer": null,
+    "baromtrend": null,
+    "rain_rate": null,
+    "daily_rain": null,
+    "last24_rain": null,
+    "monthly_rain": null,
+    "total_rain": null,
+    "storm_rain": null
+  },
+  "highs": {
+    "temperature": null,
+    "temperature_time": null,
+    "humidity": null,
+    "humidity_time": null,
+    "dewpoint": null,
+    "dewpoint_time": null,
+    "windspeed": null,
+    "windspeed_time": null,
+    "barometer": null,
+    "barometer_time": null,
+    "rain_rate": null,
+    "rain_rate_time": null,
+    "heat_index": null,
+    "heat_index_time": null
+  },
+  "lows": {
+    "temperature": null,
+    "temperature_time": null,
+    "humidity": null,
+    "humidity_time": null,
+    "dewpoint": null,
+    "dewpoint_time": null,
+    "barometer": null,
+    "barometer_time": null,
+    "wind_chill": null,
+    "wind_chill_time": null
+  }
+}

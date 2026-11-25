@@ -1,0 +1,717 @@
+{
+  "current": {
+    "datetime": 1795595614
+  },
+  "monthly": [
+    {
+      "month": "November",
+      "min": 40.0,
+      "max": 88.0
+    },
+    {
+      "month": "October",
+      "min": 41.0,
+      "max": 87.0
+    },
+    {
+      "month": "September",
+      "min": 42.0,
+      "max": 86.0
+    },
+    {
+      "month": "August",
+      "min": 43.0,
+      "max": 85.0
+    },
+    {
+      "month": "July",
+      "min": 44.0,
+      "max": 84.0
+    },
+    {
+      "month": "June",
+      "min": 45.0,
+      "max": 83.0
+    },
+    {
+      "month": "May",
+      "min": 46.0,
+      "max": 82.0
+    },
+    {
+      "month": "April",
+      "min": 47.0,
+      "max": 81.0
+    },
+    {
+      "month": "March",
+      "min": 48.0,
+      "max": 80.0
+    },
+    {
+      "month": "February",
+      "min": 49.0,
+      "max": 79.0
+    },
+    {
+      "month": "January",
+      "min": 50.0,
+      "max": 78.0
+    },
+    {
+      "month": "December",
+      "min": 51.0,
+      "max": 77.0
+    }
+  ],
+  "last24": [
+    {
+      "datetime": 1795509214,
+      "temp": 66.0,
+      "dewpoint": 50.7,
+      "humidity": 55,
+      "windchill": 66.0,
+      "heat_index": 67.0,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795510414,
+      "temp": 66.1,
+      "dewpoint": 50.8,
+      "humidity": 56,
+      "windchill": 66.1,
+      "heat_index": 67.1,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795511614,
+      "temp": 66.2,
+      "dewpoint": 50.9,
+      "humidity": 57,
+      "windchill": 66.2,
+      "heat_index": 67.2,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795512814,
+      "temp": 66.3,
+      "dewpoint": 51.0,
+      "humidity": 58,
+      "windchill": 66.3,
+      "heat_index": 67.3,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795514014,
+      "temp": 66.4,
+      "dewpoint": 51.1,
+      "humidity": 59,
+      "windchill": 66.4,
+      "heat_index": 67.4,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795515214,
+      "temp": 66.6,
+      "dewpoint": 51.3,
+      "humidity": 60,
+      "windchill": 66.6,
+      "heat_index": 67.6,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795516414,
+      "temp": 66.7,
+      "dewpoint": 51.4,
+      "humidity": 61,
+      "windchill": 66.7,
+      "heat_index": 67.7,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795517614,
+      "temp": 66.8,
+      "dewpoint": 51.5,
+      "humidity": 62,
+      "windchill": 66.8,
+      "heat_index": 67.8,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795518814,
+      "temp": 66.9,
+      "dewpoint": 51.6,
+      "humidity": 63,
+      "windchill": 66.9,
+      "heat_index": 67.9,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795520014,
+      "temp": 67.0,
+      "dewpoint": 51.7,
+      "humidity": 64,
+      "windchill": 67.0,
+      "heat_index": 68.0,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795521214,
+      "temp": 67.1,
+      "dewpoint": 51.8,
+      "humidity": 55,
+      "windchill": 67.1,
+      "heat_index": 68.1,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795522414,
+      "temp": 67.2,
+      "dewpoint": 51.9,
+      "humidity": 56,
+      "windchill": 67.2,
+      "heat_index": 68.2,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795523614,
+      "temp": 67.3,
+      "dewpoint": 52.0,
+      "humidity": 57,
+      "windchill": 67.3,
+      "heat_index": 68.3,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795524814,
+      "temp": 67.4,
+      "dewpoint": 52.1,
+      "humidity": 58,
+      "windchill": 67.4,
+      "heat_index": 68.4,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795526014,
+      "temp": 67.6,
+      "dewpoint": 52.3,
+      "humidity": 59,
+      "windchill": 67.6,
+      "heat_index": 68.6,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795527214,
+      "temp": 67.7,
+      "dewpoint": 52.4,
+      "humidity": 60,
+      "windchill": 67.7,
+      "heat_index": 68.7,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795528414,
+      "temp": 67.8,
+      "dewpoint": 52.5,
+      "humidity": 61,
+      "windchill": 67.8,
+      "heat_index": 68.8,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795529614,
+      "temp": 67.9,
+      "dewpoint": 52.6,
+      "humidity": 62,
+      "windchill": 67.9,
+      "heat_index": 68.9,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795530814,
+      "temp": 68.0,
+      "dewpoint": 52.7,
+      "humidity": 63,
+      "windchill": 68.0,
+      "heat_index": 69.0,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795532014,
+      "temp": 68.1,
+      "dewpoint": 52.8,
+      "humidity": 64,
+      "windchill": 68.1,
+      "heat_index": 69.1,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795533214,
+      "temp": 68.2,
+      "dewpoint": 52.9,
+      "humidity": 55,
+      "windchill": 68.2,
+      "heat_index": 69.2,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795534414,
+      "temp": 68.3,
+      "dewpoint": 53.0,
+      "humidity": 56,
+      "windchill": 68.3,
+      "heat_index": 69.3,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795535614,
+      "temp": 68.4,
+      "dewpoint": 53.1,
+      "humidity": 57,
+      "windchill": 68.4,
+      "heat_index": 69.4,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795536814,
+      "temp": 68.6,
+      "dewpoint": 53.3,
+      "humidity": 58,
+      "windchill": 68.6,
+      "heat_index": 69.6,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795538014,
+      "temp": 68.7,
+      "dewpoint": 53.4,
+      "humidity": 59,
+      "windchill": 68.7,
+      "heat_index": 69.7,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795539214,
+      "temp": 68.8,
+      "dewpoint": 53.5,
+      "humidity": 60,
+      "windchill": 68.8,
+      "heat_index": 69.8,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795540414,
+      "temp": 68.9,
+      "dewpoint": 53.6,
+      "humidity": 61,
+      "windchill": 68.9,
+      "heat_index": 69.9,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795541614,
+      "temp": 69.0,
+      "dewpoint": 53.7,
+      "humidity": 62,
+      "windchill": 69.0,
+      "heat_index": 70.0,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795542814,
+      "temp": 69.1,
+      "dewpoint": 53.8,
+      "humidity": 63,
+      "windchill": 69.1,
+      "heat_index": 70.1,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795544014,
+      "temp": 69.2,
+      "dewpoint": 53.9,
+      "humidity": 64,
+      "windchill": 69.2,
+      "heat_index": 70.2,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795545214,
+      "temp": 69.3,
+      "dewpoint": 54.0,
+      "humidity": 55,
+      "windchill": 69.3,
+      "heat_index": 70.3,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795546414,
+      "temp": 69.4,
+      "dewpoint": 54.1,
+      "humidity": 56,
+      "windchill": 69.4,
+      "heat_index": 70.4,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795547614,
+      "temp": 69.6,
+      "dewpoint": 54.3,
+      "humidity": 57,
+      "windchill": 69.6,
+      "heat_index": 70.6,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795548814,
+      "temp": 69.7,
+      "dewpoint": 54.4,
+      "humidity": 58,
+      "windchill": 69.7,
+      "heat_index": 70.7,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795550014,
+      "temp": 69.8,
+      "dewpoint": 54.5,
+      "humidity": 59,
+      "windchill": 69.8,
+      "heat_index": 70.8,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795551214,
+      "temp": 69.9,
+      "dewpoint": 54.6,
+      "humidity": 60,
+      "windchill": 69.9,
+      "heat_index": 70.9,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795552414,
+      "temp": 70.0,
+      "dewpoint": 54.7,
+      "humidity": 61,
+      "windchill": 70.0,
+      "heat_index": 71.0,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795553614,
+      "temp": 69.9,
+      "dewpoint": 54.6,
+      "humidity": 62,
+      "windchill": 69.9,
+      "heat_index": 70.9,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795554814,
+      "temp": 69.8,
+      "dewpoint": 54.5,
+      "humidity": 63,
+      "windchill": 69.8,
+      "heat_index": 70.8,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795556014,
+      "temp": 69.7,
+      "dewpoint": 54.4,
+      "humidity": 64,
+      "windchill": 69.7,
+      "heat_index": 70.7,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795557214,
+      "temp": 69.6,
+      "dewpoint": 54.3,
+      "humidity": 55,
+      "windchill": 69.6,
+      "heat_index": 70.6,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795558414,
+      "temp": 69.4,
+      "dewpoint": 54.1,
+      "humidity": 56,
+      "windchill": 69.4,
+      "heat_index": 70.4,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795559614,
+      "temp": 69.3,
+      "dewpoint": 54.0,
+      "humidity": 57,
+      "windchill": 69.3,
+      "heat_index": 70.3,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795560814,
+      "temp": 69.2,
+      "dewpoint": 53.9,
+      "humidity": 58,
+      "windchill": 69.2,
+      "heat_index": 70.2,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795562014,
+      "temp": 69.1,
+      "dewpoint": 53.8,
+      "humidity": 59,
+      "windchill": 69.1,
+      "heat_index": 70.1,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795563214,
+      "temp": 69.0,
+      "dewpoint": 53.7,
+      "humidity": 60,
+      "windchill": 69.0,
+      "heat_index": 70.0,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795564414,
+      "temp": 68.9,
+      "dewpoint": 53.6,
+      "humidity": 61,
+      "windchill": 68.9,
+      "heat_index": 69.9,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795565614,
+      "temp": 68.8,
+      "dewpoint": 53.5,
+      "humidity": 62,
+      "windchill": 68.8,
+      "heat_index": 69.8,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795566814,
+      "temp": 68.7,
+      "dewpoint": 53.4,
+      "humidity": 63,
+      "windchill": 68.7,
+      "heat_index": 69.7,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795568014,
+      "temp": 68.6,
+      "dewpoint": 53.3,
+      "humidity": 64,
+      "windchill": 68.6,
+      "heat_index": 69.6,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795569214,
+      "temp": 68.4,
+      "dewpoint": 53.1,
+      "humidity": 55,
+      "windchill": 68.4,
+      "heat_index": 69.4,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795570414,
+      "temp": 68.3,
+      "dewpoint": 53.0,
+      "humidity": 56,
+      "windchill": 68.3,
+      "heat_index": 69.3,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795571614,
+      "temp": 68.2,
+      "dewpoint": 52.9,
+      "humidity": 57,
+      "windchill": 68.2,
+      "heat_index": 69.2,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795572814,
+      "temp": 68.1,
+      "dewpoint": 52.8,
+      "humidity": 58,
+      "windchill": 68.1,
+      "heat_index": 69.1,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795574014,
+      "temp": 68.0,
+      "dewpoint": 52.7,
+      "humidity": 59,
+      "windchill": 68.0,
+      "heat_index": 69.0,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795575214,
+      "temp": 67.9,
+      "dewpoint": 52.6,
+      "humidity": 60,
+      "windchill": 67.9,
+      "heat_index": 68.9,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795576414,
+      "temp": 67.8,
+      "dewpoint": 52.5,
+      "humidity": 61,
+      "windchill": 67.8,
+      "heat_index": 68.8,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795577614,
+      "temp": 67.7,
+      "dewpoint": 52.4,
+      "humidity": 62,
+      "windchill": 67.7,
+      "heat_index": 68.7,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795578814,
+      "temp": 67.6,
+      "dewpoint": 52.3,
+      "humidity": 63,
+      "windchill": 67.6,
+      "heat_index": 68.6,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795580014,
+      "temp": 67.4,
+      "dewpoint": 52.1,
+      "humidity": 64,
+      "windchill": 67.4,
+      "heat_index": 68.4,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795581214,
+      "temp": 67.3,
+      "dewpoint": 52.0,
+      "humidity": 55,
+      "windchill": 67.3,
+      "heat_index": 68.3,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795582414,
+      "temp": 67.2,
+      "dewpoint": 51.9,
+      "humidity": 56,
+      "windchill": 67.2,
+      "heat_index": 68.2,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795583614,
+      "temp": 67.1,
+      "dewpoint": 51.8,
+      "humidity": 57,
+      "windchill": 67.1,
+      "heat_index": 68.1,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795584814,
+      "temp": 67.0,
+      "dewpoint": 51.7,
+      "humidity": 58,
+      "windchill": 67.0,
+      "heat_index": 68.0,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795586014,
+      "temp": 66.9,
+      "dewpoint": 51.6,
+      "humidity": 59,
+      "windchill": 66.9,
+      "heat_index": 67.9,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795587214,
+      "temp": 66.8,
+      "dewpoint": 51.5,
+      "humidity": 60,
+      "windchill": 66.8,
+      "heat_index": 67.8,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795588414,
+      "temp": 66.7,
+      "dewpoint": 51.4,
+      "humidity": 61,
+      "windchill": 66.7,
+      "heat_index": 67.7,
+      "barometer": 30.003
+    },
+    {
+      "datetime": 1795589614,
+      "temp": 66.6,
+      "dewpoint": 51.3,
+      "humidity": 62,
+      "windchill": 66.6,
+      "heat_index": 67.6,
+      "barometer": 30.006
+    },
+    {
+      "datetime": 1795590814,
+      "temp": 66.4,
+      "dewpoint": 51.1,
+      "humidity": 63,
+      "windchill": 66.4,
+      "heat_index": 67.4,
+      "barometer": 30.009
+    },
+    {
+      "datetime": 1795592014,
+      "temp": 66.3,
+      "dewpoint": 51.0,
+      "humidity": 64,
+      "windchill": 66.3,
+      "heat_index": 67.3,
+      "barometer": 30.012
+    },
+    {
+      "datetime": 1795593214,
+      "temp": 66.2,
+      "dewpoint": 50.9,
+      "humidity": 55,
+      "windchill": 66.2,
+      "heat_index": 67.2,
+      "barometer": 30.0
+    },
+    {
+      "datetime": 1795594414,
+      "temp": 66.1,
+      "dewpoint": 50.8,
+      "humidity": 56,
+      "windchill": 66.1,
+      "heat_index": 67.1,
+      "barometer": 30.003
+    }
+  ]
+}

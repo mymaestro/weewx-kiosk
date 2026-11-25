@@ -1,0 +1,106 @@
+{
+  "available": true,
+  "current": {
+    "datetime": 1795595614
+  },
+  "forecast": [
+    {
+      "count": 1,
+      "date": "11/25",
+      "day": "Wed",
+      "cover": "CL",
+      "hitemp": "80",
+      "lotemp": "60",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "5",
+      "windspeedmax": "12",
+      "precipchance": "0",
+      "preciptypes": ""
+    },
+    {
+      "count": 2,
+      "date": "11/26",
+      "day": "Thu",
+      "cover": "FW",
+      "hitemp": "79",
+      "lotemp": "59",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "6",
+      "windspeedmax": "13",
+      "precipchance": "10",
+      "preciptypes": "rainshwrs"
+    },
+    {
+      "count": 3,
+      "date": "11/27",
+      "day": "Fri",
+      "cover": "SC",
+      "hitemp": "78",
+      "lotemp": "58",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "7",
+      "windspeedmax": "14",
+      "precipchance": "20",
+      "preciptypes": "rain tstms"
+    },
+    {
+      "count": 4,
+      "date": "11/28",
+      "day": "Sat",
+      "cover": "BK",
+      "hitemp": "77",
+      "lotemp": "57",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "8",
+      "windspeedmax": "15",
+      "precipchance": "30",
+      "preciptypes": ""
+    },
+    {
+      "count": 5,
+      "date": "11/29",
+      "day": "Sun",
+      "cover": "B1",
+      "hitemp": "76",
+      "lotemp": "56",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "9",
+      "windspeedmax": "16",
+      "precipchance": "40",
+      "preciptypes": "snow"
+    },
+    {
+      "count": 6,
+      "date": "11/30",
+      "day": "Mon",
+      "cover": "OV",
+      "hitemp": "75",
+      "lotemp": "55",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "10",
+      "windspeedmax": "17",
+      "precipchance": "50",
+      "preciptypes": ""
+    },
+    {
+      "count": 7,
+      "date": "12/01",
+      "day": "Tue",
+      "cover": "FW",
+      "hitemp": "74",
+      "lotemp": "54",
+      "wind": "LT",
+      "winddir": "SSE",
+      "windspeedmin": "11",
+      "windspeedmax": "18",
+      "precipchance": "60",
+      "preciptypes": "sprinkles"
+    }
+  ]
+}

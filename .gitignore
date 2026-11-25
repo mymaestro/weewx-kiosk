@@ -7,3 +7,7 @@ skins/kiosk/js/appConfig.js
 # OS/editor noise
 .DS_Store
 Thumbs.db
+
+# Python bytecode
+__pycache__/
+*.pyc
