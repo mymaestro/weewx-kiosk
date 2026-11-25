@@ -1,8 +1,10 @@
-#errorCatcher Echo
-## forecast skin for weewx - capture raw data to make a JSON file
-## $Id: forecast.json.tmpl $
+## No #errorCatcher: fail loudly on template errors rather than echo template
+## text into the file and emit invalid JSON. When the forecast extension is not
+## installed (or has no periods), emit a valid minimal {"available": false}.
 #encoding UTF-8
-#if $varExists('forecast')
+#if not $varExists('forecast')
+{"available": false}
+#else
 #import time
 #set $t0 = time.time()
 #set $forecast_source = 'NWS'
@@ -30,11 +32,14 @@
 ## pre-calculate the periods
 #set $num_periods = $num_days * 24
 #set $periods = $forecast.weather_periods($forecast_source, max_events=$num_periods)
-#if len($periods)
+#if not len($periods)
+{"available": false}
+#else
 #set $start_ts = $t0
 {
-  "current" : {
-    "datetime" : "$current.dateTime.raw"
+  "available": true,
+  "current": {
+    "datetime": $current.dateTime.raw
   },
   "forecast": [
 #set $daycount = 0

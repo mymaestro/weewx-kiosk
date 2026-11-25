@@ -17,6 +17,25 @@ $(document).ready(function(){
     setInterval('getForecastData()', 10800000); // Every 3 hours
 });
 
+// Format a numeric value to a fixed number of decimals, matching the precision
+// the templates used to emit as strings. Missing values arrive as JSON null;
+// show the same "--" placeholder the page starts with instead of crashing.
+function fmtNum(value, decimals) {
+    if (value === null || value === undefined || isNaN(value)) {
+        return "--";
+    }
+    return Number(value).toFixed(decimals);
+}
+
+// Format an epoch-seconds timestamp as a 12-hour clock time (the curves chart
+// x-axis labels are hidden, but keep the shape stable for tooltips).
+function formatEpochTime(epoch) {
+    if (epoch === null || epoch === undefined) {
+        return "";
+    }
+    return new Date(epoch * 1000).toLocaleTimeString();
+}
+
 // Display the current time
 function displayCurrentTime() {
     var d = new Date();
@@ -38,6 +57,9 @@ function getCurrentWeatherData() {
             function (result) {
                 var t_now = new Date();
                 console.log("getCurrentWeatherData at " + t_now);
+                // Values now arrive as JSON numbers (or null when missing).
+                // Keep raw numbers for comparisons and format for display with
+                // the same precision the templates used to emit as strings.
                 var currentTemperature = result.current.temperature;
                 var currentTemperature2 = result.current.temperature2;
                 var feelslikeTemperature = result.current.feelslike;
@@ -50,54 +72,57 @@ function getCurrentWeatherData() {
                 var wind_direction = result.current.wind_direction;
                 var wind_direction_degrees = result.current.wind_direction_degrees;
                 var wind_speed = result.current.wind_speed;
-                var aPrecision = Math.pow(10, 1); // Round barometer to 1 decimal point
-                var barometer = Math.round(result.current.barometer * aPrecision) / aPrecision;
                 var baromtrend = result.current.baromtrend;
                 var rain_rate = result.current.rain_rate;
                 var daily_rain = result.current.last24_rain;
                 var last24_rain = result.current.last24_rain;
                 var high_rain_rate = result.highs.rain_rate;
-                var highRainRateTime = new Date(result.highs.rain_rate_time * 1000);
                 var gust_speed = result.current.gust_speed;
                 var gust_direction_degrees = result.current.gust_direction_degrees;
 
-                $("#rain_rate").text(rain_rate);
-                $("#high_rain_rate").text(high_rain_rate);
-                $("#high_rain_rate_time").text(highRainRateTime.toLocaleTimeString());
-                $("#last24_rain").text(last24_rain);
-                $("#daily_rain").text(last24_rain);
+                // Barometer: round to 1 decimal as before, guarding null.
+                var barometer = (result.current.barometer === null) ? "--"
+                    : Math.round(result.current.barometer * 10) / 10;
+
+                // Gust direction was zero-padded to 3 digits (e.g. "090").
+                var gust_direction_display = (gust_direction_degrees === null) ? "--"
+                    : String(Math.round(gust_direction_degrees)).padStart(3, "0");
+
+                $("#rain_rate").text(fmtNum(rain_rate, 2));
+                $("#high_rain_rate").text(fmtNum(high_rain_rate, 2));
+                $("#high_rain_rate_time").text(formatEpochTime(result.highs.rain_rate_time));
+                $("#last24_rain").text(fmtNum(last24_rain, 2));
+                $("#daily_rain").text(fmtNum(last24_rain, 2));
                 ( rain_rate > 0) ? $("#warning-header").show() : $("#warning-header").hide();
                 ( daily_rain > 0 ) ? $("#rain-today").show() : $("#rain-today").hide();
                 ( daily_rain > 0 ) ? $("#no-rain-today").hide() : $("#no-rain-today").show();
 
-                $("#humidity").text(humidity + "%");
-                $("#humidity2").text(humidity + "%");
+                $("#humidity").text(fmtNum(humidity, 0) + "%");
+                $("#humidity2").text(fmtNum(humidity, 0) + "%");
                 $("#barometer").text(barometer);
-                $("#baromtrend").text(baromtrend);
-                $("#dewpoint").text(dewpoint);
+                $("#baromtrend").text(fmtNum(baromtrend, 3));
+                $("#dewpoint").text(fmtNum(dewpoint, 1));
                 $("#wind_direction").text(wind_direction);
-                $("#wind_speed").text(wind_speed);
-                $("#gust_direction").text(gust_direction_degrees);
-                $("#gust_speed").text(gust_speed);
+                $("#wind_speed").text(fmtNum(wind_speed, 0));
+                $("#gust_direction").text(gust_direction_display);
+                $("#gust_speed").text(fmtNum(gust_speed, 0));
 
-                $("#currentTemperature2").text(currentTemperature2);
-                $("#feelslikeTemperature").text(feelslikeTemperature);
-                $("#currentTemperature3").text(currentTemperature);  // for the navbar
-                $("#currentHumidity2").text(currentHumidity2);
+                $("#currentTemperature2").text(fmtNum(currentTemperature2, 1));
+                $("#feelslikeTemperature").text(fmtNum(feelslikeTemperature, 1));
+                $("#currentTemperature3").text(fmtNum(currentTemperature, 1));  // for the navbar
+                $("#currentHumidity2").text(fmtNum(currentHumidity2, 0));
                 var highTemperature = result.highs.temperature;
-                $("#highTemperature").text(highTemperature);
-                var highTemperatureTime = new Date(result.highs.temperature_time * 1000);
-                $("#highTemperatureTime").text(highTemperatureTime.toLocaleTimeString());
+                $("#highTemperature").text(fmtNum(highTemperature, 1));
+                $("#highTemperatureTime").text(formatEpochTime(result.highs.temperature_time));
 
                 var lowTemperature = result.lows.temperature;
-                $("#lowTemperature").text(lowTemperature);
-                var lowTemperatureTime = new Date(result.lows.temperature_time * 1000);
-                $("#lowTemperatureTime").text(lowTemperatureTime.toLocaleTimeString());
+                $("#lowTemperature").text(fmtNum(lowTemperature, 1));
+                $("#lowTemperatureTime").text(formatEpochTime(result.lows.temperature_time));
 
-                // Set last update time in navbar
+                // Set last update time in navbar (full date + time, as before)
                 var aDate = new Date(lastUpdate * 1000);
                 $('#lastUpdate').text(aDate.toLocaleString());
-                $('#currentTemperature').text(currentTemperature);
+                $('#currentTemperature').text(fmtNum(currentTemperature, 1));
                 console.log("Last update: " + aDate.toLocaleString());
             },
         error:(e) => {
@@ -120,7 +145,9 @@ function drawLineChart() {
         var windchill = [];
         var heat_index = [];
         jsonData.map(function (jdata) {
-            labels.push(jdata.datetime);
+            // datetime is now epoch seconds; format to a time label (the
+            // x-axis labels are hidden, so this only affects tooltips).
+            labels.push(formatEpochTime(jdata.datetime));
             temperature.push(jdata.temp);
             dewpoint.push(jdata.dewpoint);
             heat_index.push(jdata.heat_index);
@@ -274,6 +301,26 @@ drawLineChart();
 // hail = Hail
 //
 
+// Show or hide the forecast carousel slide and its indicator.
+function setForecastSlideVisible(visible) {
+    var $slide = $(".carousel-item[name='forecast']");
+    var $indicator = $("#weatherCarousel .carousel-indicators [data-bs-slide-to='5']");
+    if (visible) {
+        $slide.show();
+        $indicator.show();
+    } else {
+        // If the hidden slide happens to be the active one, move to the first.
+        if ($slide.hasClass("active")) {
+            $slide.removeClass("active");
+            $(".carousel-item").first().addClass("active");
+            $("#weatherCarousel .carousel-indicators li").removeClass("active");
+            $("#weatherCarousel .carousel-indicators [data-bs-slide-to='0']").addClass("active");
+        }
+        $slide.hide();
+        $indicator.hide();
+    }
+}
+
 function getForecastData() {
     $.ajax({
         url: forecastJsonUrl,
@@ -281,6 +328,15 @@ function getForecastData() {
             function (result) {
                 var t_now = new Date();
                 console.log("getForecastData at " + t_now);
+                // When the forecast extension isn't installed, the template
+                // emits {"available": false}; hide the forecast slide instead
+                // of erroring on the missing forecast array.
+                if (!result || result.available === false || !result.forecast) {
+                    console.log("Forecast data unavailable; hiding forecast slide.");
+                    setForecastSlideVisible(false);
+                    return;
+                }
+                setForecastSlideVisible(true);
                 var forecastData = result.forecast;
                 // Remove old data
                 $("#forecastTable tbody tr").each(function() {
