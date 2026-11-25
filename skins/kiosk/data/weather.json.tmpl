@@ -1,9 +1,19 @@
 ## No #errorCatcher: on a template error we want generation to fail loudly
 ## rather than echo template text into the file and emit invalid JSON.
 #encoding UTF-8
+## Emit a formatted JSON number, or null when the observation has no data
+## (missing value, or a type this station doesn't produce). has_data() guards
+## against both None values and UnknownObsType, which would otherwise raise.
+#def j_num($vh, $fmt)
+#if $vh.has_data()
+#return $vh.format($fmt, add_label=False, None_string='null', localize=False)
+#else
+#return 'null'
+#end if
+#end def
 ## Emit an epoch timestamp as a JSON number, or null when there is no data.
 #def j_epoch($vh)
-#if $vh.raw is not None
+#if $vh.has_data()
 #return $vh.raw
 #else
 #return 'null'
@@ -29,55 +39,55 @@
     },
     "current": {
         "datetime": $j_epoch($current.dateTime),
-        "feelslike": $current.appTemp.format('%.1f', add_label=False, None_string='null', localize=False),
-        "temperature": $current.outTemp.format('%.1f', add_label=False, None_string='null', localize=False),
-        "temptrend": $trend($time_delta=300).outTemp.format('%.1f', add_label=False, None_string='null', localize=False),
-        "temperature2": $current.extraTemp1.format('%.1f', add_label=False, None_string='null', localize=False),
-        "wind_chill": $current.windchill.format('%.1f', add_label=False, None_string='null', localize=False),
-        "humidity": $current.outHumidity.format('%.0f', add_label=False, None_string='null', localize=False),
-        "humidity2": $current.extraHumid1.format('%.0f', add_label=False, None_string='null', localize=False),
-        "heat_index": $current.heatindex.format('%.1f', add_label=False, None_string='null', localize=False),
+        "feelslike": $j_num($current.appTemp, '%.1f'),
+        "temperature": $j_num($current.outTemp, '%.1f'),
+        "temptrend": $j_num($trend($time_delta=300).outTemp, '%.1f'),
+        "temperature2": $j_num($current.extraTemp1, '%.1f'),
+        "wind_chill": $j_num($current.windchill, '%.1f'),
+        "humidity": $j_num($current.outHumidity, '%.0f'),
+        "humidity2": $j_num($current.extraHumid1, '%.0f'),
+        "heat_index": $j_num($current.heatindex, '%.1f'),
         "wind_direction": "$current.windDir.ordinal_compass.strip()",
-        "wind_direction_degrees": $current.windDir.format('%.0f', add_label=False, None_string='null', localize=False),
-        "wind_speed": $current.windSpeed.format('%.0f', add_label=False, None_string='null', localize=False),
-        "gust_speed": $current.windGust.format('%.0f', add_label=False, None_string='null', localize=False),
-        "gust_direction_degrees": $current.windGustDir.format('%.0f', add_label=False, None_string='null', localize=False),
-        "dewpoint": $current.dewpoint.format('%.1f', add_label=False, None_string='null', localize=False),
-        "barometer": $current.barometer.format('%.3f', add_label=False, None_string='null', localize=False),
-        "baromtrend": $trend.barometer.format('%.3f', add_label=False, None_string='null', localize=False),
-        "rain_rate": $current.rainRate.format('%.2f', add_label=False, None_string='null', localize=False),
-        "daily_rain": $day.rain.sum.format('%.2f', add_label=False, None_string='null', localize=False),
-        "last24_rain": $span($day_delta=1).rain.sum.format('%.2f', add_label=False, None_string='null', localize=False),
-        "monthly_rain": $month.rain.sum.format('%.2f', add_label=False, None_string='null', localize=False),
-        "total_rain": $rainyear.rain.sum.format('%.2f', add_label=False, None_string='null', localize=False),
-        "storm_rain": $current.stormRain.format('%.2f', add_label=False, None_string='null', localize=False)
+        "wind_direction_degrees": $j_num($current.windDir, '%.0f'),
+        "wind_speed": $j_num($current.windSpeed, '%.0f'),
+        "gust_speed": $j_num($current.windGust, '%.0f'),
+        "gust_direction_degrees": $j_num($current.windGustDir, '%.0f'),
+        "dewpoint": $j_num($current.dewpoint, '%.1f'),
+        "barometer": $j_num($current.barometer, '%.3f'),
+        "baromtrend": $j_num($trend.barometer, '%.3f'),
+        "rain_rate": $j_num($current.rainRate, '%.2f'),
+        "daily_rain": $j_num($day.rain.sum, '%.2f'),
+        "last24_rain": $j_num($span($day_delta=1).rain.sum, '%.2f'),
+        "monthly_rain": $j_num($month.rain.sum, '%.2f'),
+        "total_rain": $j_num($rainyear.rain.sum, '%.2f'),
+        "storm_rain": $j_num($current.stormRain, '%.2f')
     },
     "highs": {
-        "temperature": $day.outTemp.max.format('%.1f', add_label=False, None_string='null', localize=False),
+        "temperature": $j_num($day.outTemp.max, '%.1f'),
         "temperature_time": $j_epoch($day.outTemp.maxtime),
-        "humidity": $day.outHumidity.max.format('%.0f', add_label=False, None_string='null', localize=False),
+        "humidity": $j_num($day.outHumidity.max, '%.0f'),
         "humidity_time": $j_epoch($day.outHumidity.maxtime),
-        "dewpoint": $day.dewpoint.max.format('%.1f', add_label=False, None_string='null', localize=False),
+        "dewpoint": $j_num($day.dewpoint.max, '%.1f'),
         "dewpoint_time": $j_epoch($day.dewpoint.maxtime),
-        "windspeed": $day.wind.max.format('%.0f', add_label=False, None_string='null', localize=False),
+        "windspeed": $j_num($day.wind.max, '%.0f'),
         "windspeed_time": $j_epoch($day.wind.maxtime),
-        "barometer": $day.barometer.max.format('%.3f', add_label=False, None_string='null', localize=False),
+        "barometer": $j_num($day.barometer.max, '%.3f'),
         "barometer_time": $j_epoch($day.barometer.maxtime),
-        "rain_rate": $day.rainRate.max.format('%.2f', add_label=False, None_string='null', localize=False),
+        "rain_rate": $j_num($day.rainRate.max, '%.2f'),
         "rain_rate_time": $j_epoch($day.rainRate.maxtime),
-        "heat_index": $day.heatindex.max.format('%.1f', add_label=False, None_string='null', localize=False),
+        "heat_index": $j_num($day.heatindex.max, '%.1f'),
         "heat_index_time": $j_epoch($day.heatindex.maxtime)
     },
     "lows": {
-        "temperature": $day.outTemp.min.format('%.1f', add_label=False, None_string='null', localize=False),
+        "temperature": $j_num($day.outTemp.min, '%.1f'),
         "temperature_time": $j_epoch($day.outTemp.mintime),
-        "humidity": $day.outHumidity.min.format('%.0f', add_label=False, None_string='null', localize=False),
+        "humidity": $j_num($day.outHumidity.min, '%.0f'),
         "humidity_time": $j_epoch($day.outHumidity.mintime),
-        "dewpoint": $day.dewpoint.min.format('%.1f', add_label=False, None_string='null', localize=False),
+        "dewpoint": $j_num($day.dewpoint.min, '%.1f'),
         "dewpoint_time": $j_epoch($day.dewpoint.mintime),
-        "barometer": $day.barometer.min.format('%.3f', add_label=False, None_string='null', localize=False),
+        "barometer": $j_num($day.barometer.min, '%.3f'),
         "barometer_time": $j_epoch($day.barometer.mintime),
-        "wind_chill": $day.windchill.min.format('%.1f', add_label=False, None_string='null', localize=False),
+        "wind_chill": $j_num($day.windchill.min, '%.1f'),
         "wind_chill_time": $j_epoch($day.windchill.mintime)
     }
 }

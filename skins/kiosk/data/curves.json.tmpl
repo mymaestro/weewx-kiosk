@@ -1,8 +1,18 @@
 ## No #errorCatcher: fail loudly on template errors rather than emit invalid JSON.
 #encoding UTF-8
+## Emit a formatted JSON number, or null when the observation has no data
+## (missing value, or a type this station doesn't produce). has_data() guards
+## against both None values and UnknownObsType, which would otherwise raise.
+#def j_num($vh, $fmt)
+#if $vh.has_data()
+#return $vh.format($fmt, add_label=False, None_string='null', localize=False)
+#else
+#return 'null'
+#end if
+#end def
 ## Emit an epoch timestamp as a JSON number, or null when there is no data.
 #def j_epoch($vh)
-#if $vh.raw is not None
+#if $vh.has_data()
 #return $vh.raw
 #else
 #return 'null'
@@ -13,7 +23,7 @@
   "monthly": [
 #set $monthly_rows = []
 #for $m in $range(12)
-#set $row = '     { "month": "%s", "min": %s, "max": %s }' % ($month($months_ago=$m).dateTime.format('%B'), $month($months_ago=$m).outTemp.min.format('%.1f', add_label=False, None_string='null', localize=False), $month($months_ago=$m).outTemp.max.format('%.1f', add_label=False, None_string='null', localize=False))
+#set $row = '     { "month": "%s", "min": %s, "max": %s }' % ($month($months_ago=$m).dateTime.format('%B'), $j_num($month($months_ago=$m).outTemp.min, '%.1f'), $j_num($month($months_ago=$m).outTemp.max, '%.1f'))
 #silent $monthly_rows.append($row)
 #end for
 #set $monthly_joined = ',\n'.join($monthly_rows)
@@ -22,7 +32,7 @@ $monthly_joined
   "last24": [
 #set $last24_rows = []
 #for $_span in $span($hour_delta=24).spans(interval=1200)
-#set $row = '     { "datetime": %s, "temp": %s, "dewpoint": %s, "humidity": %s, "windchill": %s, "heat_index": %s, "barometer": %s }' % ($j_epoch($_span.start), $_span.outTemp.avg.format('%.1f', add_label=False, None_string='null', localize=False), $_span.dewpoint.avg.format('%.1f', add_label=False, None_string='null', localize=False), $_span.outHumidity.avg.format('%.0f', add_label=False, None_string='null', localize=False), $_span.windchill.avg.format('%.1f', add_label=False, None_string='null', localize=False), $_span.heatindex.avg.format('%.1f', add_label=False, None_string='null', localize=False), $_span.barometer.avg.format('%.3f', add_label=False, None_string='null', localize=False))
+#set $row = '     { "datetime": %s, "temp": %s, "dewpoint": %s, "humidity": %s, "windchill": %s, "heat_index": %s, "barometer": %s }' % ($j_epoch($_span.start), $j_num($_span.outTemp.avg, '%.1f'), $j_num($_span.dewpoint.avg, '%.1f'), $j_num($_span.outHumidity.avg, '%.0f'), $j_num($_span.windchill.avg, '%.1f'), $j_num($_span.heatindex.avg, '%.1f'), $j_num($_span.barometer.avg, '%.3f'))
 #silent $last24_rows.append($row)
 #end for
 #set $last24_joined = ',\n'.join($last24_rows)
