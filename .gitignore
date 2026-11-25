@@ -1,8 +1,8 @@
 # Generated weather data output
-assets/*.json
+skins/kiosk/data/*.json
 
 # Generated runtime config
-js/appConfig.js
+skins/kiosk/js/appConfig.js
 
 # OS/editor noise
 .DS_Store

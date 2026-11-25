@@ -1,8 +1,8 @@
 // Use appConfig for weather data URLs, with local defaults
 const appConfig = window.appConfig || {
-    weatherDataUrl: 'assets/weather.json',
-    curvesJsonUrl: 'assets/curves.json',
-    forecastJsonUrl: 'assets/forecast.json'
+    weatherDataUrl: 'data/weather.json',
+    curvesJsonUrl: 'data/curves.json',
+    forecastJsonUrl: 'data/forecast.json'
 };
 const weatherDataUrl = appConfig.weatherDataUrl;
 const curvesJsonUrl = appConfig.curvesJsonUrl;
