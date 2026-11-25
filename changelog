@@ -23,6 +23,12 @@ Unreleased (branch: next)
     JS hides the forecast slide in that case. Displayed values are unchanged.
   * install.py builds its file list by walking skins/kiosk/ so new files can't
     be forgotten.
+  * Fixed report generation: added the missing [Generators] section to
+    skin.conf (without it WeeWX ran no generators and produced no output), and
+    guarded numeric JSON fields with has_data() so observation types the
+    station doesn't produce (e.g. stormRain) emit null instead of invalid JSON.
+  * Fixed an 'appConfig already declared' error: charts.js no longer
+    redeclares the const that the generated js/appConfig.js defines.
   * Added dev/fixtures/ sample data (including nulls and available:false
     variants) and dev/README.md for browser-only testing.
 

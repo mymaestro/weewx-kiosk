@@ -56,12 +56,17 @@ the kiosk works with flaky or no internet. See
 sources, and licenses.
 
 ## Install with `weectl extension install` (recommended)
-1. Create an archive from the repository root, so `install.py` is at the root of
-   the archive and the skin ships under `skins/kiosk/`:
+1. Create an archive that contains a single top-level directory holding the
+   extension (WeeWX requires one common root directory, with `install.py` and
+   `skins/kiosk/` inside it). From the directory *above* this repo:
 
 ```bash
-tar -czf kiosk-extension.tar.gz install.py changelog README.md LICENSE skins
+tar -czf kiosk-extension.tar.gz \
+    kiosk/install.py kiosk/changelog kiosk/README.md kiosk/LICENSE kiosk/skins
 ```
+
+   (Replace `kiosk/` with your checkout's directory name. The key requirement
+   is that every path in the archive shares one top-level directory.)
 
 2. Install the archive with WeeWX:
 
