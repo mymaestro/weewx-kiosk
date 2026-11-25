@@ -1,42 +1,45 @@
 """Installer for the kiosk WeeWX skin."""
 
+import os
+
 from setup import ExtensionInstaller
+
+# Directory (relative to this install.py, i.e. the archive root) that holds the
+# skin tree copied into WeeWX's SKIN_ROOT.
+SKIN_SOURCE_DIR = "skins/kiosk"
+
+# Editor/OS noise that should never be shipped.
+_SKIP_NAMES = {".DS_Store", "Thumbs.db"}
+
+
+def _skin_files():
+    """Build the ExtensionInstaller file list by walking the skin tree.
+
+    Returns a list of (destination_dir, [source_files]) tuples where every
+    path is relative to the archive root, so new files added under
+    skins/kiosk/ are picked up automatically and can't be forgotten.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    skin_root = os.path.join(here, SKIN_SOURCE_DIR)
+
+    file_list = []
+    for dirpath, dirnames, filenames in os.walk(skin_root):
+        dirnames.sort()
+        files = sorted(name for name in filenames if name not in _SKIP_NAMES)
+        if not files:
+            continue
+        # Destination/source paths are relative to the archive root and use
+        # forward slashes (WeeWX joins them as POSIX-style relative paths).
+        rel_dir = os.path.relpath(dirpath, here).replace(os.sep, "/")
+        sources = ["%s/%s" % (rel_dir, name) for name in files]
+        file_list.append((rel_dir, sources))
+
+    file_list.sort(key=lambda entry: entry[0])
+    return file_list
 
 
 def loader():
     return KioskInstaller()
-
-
-def _skin_files():
-    return [
-        ("skins/kiosk", [
-            "skin.conf",
-            "index.html.tmpl",
-        ]),
-        ("skins/kiosk/assets", [
-            "assets/weather.json.tmpl",
-            "assets/curves.json.tmpl",
-            "assets/forecast.json.tmpl",
-        ]),
-        ("skins/kiosk/css", [
-            "css/carousel.css",
-            "css/weather-icons.css",
-            "css/weather-icons.min.css",
-            "css/weather-icons-wind.css",
-            "css/weather-icons-wind.min.css",
-        ]),
-        ("skins/kiosk/font", [
-            "font/weathericons-regular-webfont.eot",
-            "font/weathericons-regular-webfont.svg",
-            "font/weathericons-regular-webfont.ttf",
-            "font/weathericons-regular-webfont.woff",
-            "font/weathericons-regular-webfont.woff2",
-        ]),
-        ("skins/kiosk/js", [
-            "js/charts.js",
-            "js/appConfig.js.tmpl",
-        ]),
-    ]
 
 
 class KioskInstaller(ExtensionInstaller):
@@ -56,9 +59,9 @@ class KioskInstaller(ExtensionInstaller):
                         "enable": "true",
                         "Extras": {
                             "weather_link": "/",
-                            "weather_data_url": "assets/weather.json",
-                            "curves_data_url": "assets/curves.json",
-                            "forecast_data_url": "assets/forecast.json",
+                            "weather_data_url": "data/weather.json",
+                            "curves_data_url": "data/curves.json",
+                            "forecast_data_url": "data/forecast.json",
                         },
                     }
                 }
