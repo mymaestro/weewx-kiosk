@@ -11,9 +11,9 @@ This is the working backlog for turning `kiosk` into a stable, releasable WeeWX 
 - [ ] Add graceful fallback in forecast rendering when forecast data is unavailable (no hard failure, clear user-facing message).
 - [ ] Validate generated files are always produced:
   - `index.html`
-  - `assets/weather.json`
-  - `assets/curves.json`
-  - `assets/forecast.json`
+  - `data/weather.json`
+  - `data/curves.json`
+  - `data/forecast.json`
   - `js/appConfig.js`
 - [ ] Freeze a reproducible release baseline (`v0.1.x`) and keep release notes current.
 

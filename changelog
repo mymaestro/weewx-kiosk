@@ -1,0 +1,30 @@
+kiosk changelog
+
+Unreleased (branch: next)
+  Phase 1: restructure, vendor dependencies, fix data templates.
+  * Restructured into the standard WeeWX extension layout: skin files now live
+    under skins/kiosk/, screenshots under docs/screenshots/, and dev fixtures
+    under dev/.
+  * Renamed the generated output folder assets/ -> data/ and updated skin.conf,
+    appConfig.js.tmpl, charts.js, install.py, and the docs to agree.
+  * Removed the generated root index.html and the unused weather-icons .min and
+    -wind CSS files (only css/weather-icons.css and css/carousel.css are used).
+  * Vendored all third-party JS/CSS under skins/kiosk/vendor/ and reference it
+    locally so the kiosk works with flaky or no internet (no CDN at runtime):
+    Bootstrap 5.3.8, jQuery 3.7.1, Chart.js 2.9.4,
+    chartjs-plugin-colorschemes 0.4.0 (was unpinned),
+    chartjs-plugin-labels 1.1.0 (was unpinned). See vendor/VERSIONS.md.
+  * Removed the leftover Bootstrap carousel-example <link rel="canonical">.
+  * JSON data templates now always emit valid JSON: real numbers with null for
+    missing values, epoch-second timestamps, proper comma handling (no more
+    void_end trick), and no #errorCatcher Echo. Station city/state come from
+    [Extras] options defaulting to $station.location. forecast.json emits
+    {"available": false} when the forecast extension isn't installed, and the
+    JS hides the forecast slide in that case. Displayed values are unchanged.
+  * install.py builds its file list by walking skins/kiosk/ so new files can't
+    be forgotten.
+  * Added dev/fixtures/ sample data (including nulls and available:false
+    variants) and dev/README.md for browser-only testing.
+
+0.1.0
+  * Original kitchen kiosk (tagged v0.1.0).

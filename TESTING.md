@@ -40,14 +40,29 @@ Run at least these scenarios:
 1. Trigger report generation (`weectl report run` or restart WeeWX).
 2. Confirm output files exist in `HTML_ROOT/kiosk`:
    - `index.html`
-   - `assets/weather.json`
-   - `assets/curves.json`
-   - `assets/forecast.json`
+   - `data/weather.json`
+   - `data/curves.json`
+   - `data/forecast.json`
    - `js/appConfig.js`
-3. Open `index.html` in browser and confirm no fatal JS errors.
+3. Validate every generated JSON file:
+
+```bash
+python -m json.tool HTML_ROOT/kiosk/data/weather.json  > /dev/null
+python -m json.tool HTML_ROOT/kiosk/data/curves.json   > /dev/null
+python -m json.tool HTML_ROOT/kiosk/data/forecast.json > /dev/null
+```
+
+4. Confirm no runtime requests go to any external host:
+
+```bash
+grep -E "https?://(cdn|code|cdnjs|unpkg)" HTML_ROOT/kiosk/index.html || echo "no external hosts"
+```
+
+5. Open `index.html` in a browser and confirm no fatal JS errors.
 
 Pass criteria:
-- All files generated and page loads with no hard errors.
+- All files generated, every JSON file is valid, no external hosts referenced,
+  and the page loads with no hard errors.
 
 ### B. Current conditions mapping test
 
@@ -69,21 +84,33 @@ Pass criteria:
 
 ### D. Degraded-mode test
 
-1. Temporarily make `assets/forecast.json` unavailable.
-2. Reload page.
-3. Confirm weather/current views continue functioning.
-4. Confirm warning/header messaging is understandable.
+Fastest path: use the fixtures (see `dev/README.md`). Swap in the degraded
+variants and reload:
+
+```bash
+cp dev/fixtures/weather.nulls.json        skins/kiosk/data/weather.json
+cp dev/fixtures/curves.nulls.json         skins/kiosk/data/curves.json
+cp dev/fixtures/forecast.unavailable.json skins/kiosk/data/forecast.json
+```
+
+1. With `forecast.unavailable.json` (`{"available": false}`), reload the page.
+2. Confirm the forecast carousel slide and its indicator are hidden, and the
+   other slides keep working.
+3. With the `*.nulls.json` variants, confirm missing values render as the `--`
+   placeholder instead of crashing (no `NaN`, no `undefined`, no JS errors).
+4. Confirm the browser console shows no errors.
 
 Pass criteria:
-- No page crash; failure is isolated and communicated.
+- No page crash; missing data shows `--`; the forecast slide is hidden when the
+  forecast is unavailable; failures are isolated.
 
 ### E. Extras override test
 
 1. Set custom values in `[[[Extras]]]` for:
    - `weather_link`
-   - `weather_data_url`
-   - `curves_data_url`
-   - `forecast_data_url`
+   - `weather_data_url` (default `data/weather.json`)
+   - `curves_data_url` (default `data/curves.json`)
+   - `forecast_data_url` (default `data/forecast.json`)
 2. Regenerate report.
 3. Inspect generated `js/appConfig.js` for expected values.
 
