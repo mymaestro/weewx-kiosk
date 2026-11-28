@@ -66,8 +66,12 @@ cp dev/fixtures/forecast.unavailable.json   skins/kiosk/data/forecast.json
 Expected behavior:
 
 - Missing values render as the `--` placeholder instead of crashing.
-- With `forecast.unavailable.json`, the forecast carousel slide and its
-  indicator are hidden; the other slides keep working.
+- With `forecast.unavailable.json`, the forecast slide and its indicator are
+  removed from carousel navigation.
+- With `curves.nulls.json`, the 24-hour chart slide is removed from carousel
+  navigation because it has no plottable values.
+- With `weather.nulls.json`, the greenhouse slide is removed because neither
+  extra-sensor value is available.
 - The browser console shows no errors.
 
 ## Note

@@ -94,15 +94,20 @@ cp dev/fixtures/forecast.unavailable.json skins/kiosk/data/forecast.json
 ```
 
 1. With `forecast.unavailable.json` (`{"available": false}`), reload the page.
-2. Confirm the forecast carousel slide and its indicator are hidden, and the
-   other slides keep working.
-3. With the `*.nulls.json` variants, confirm missing values render as the `--`
-   placeholder instead of crashing (no `NaN`, no `undefined`, no JS errors).
-4. Confirm the browser console shows no errors.
+2. Confirm the forecast slide and indicator are removed from carousel
+   navigation, and the other slides keep working.
+3. With `curves.nulls.json`, confirm the chart slide and indicator are removed
+   from carousel navigation.
+4. With `weather.nulls.json`, confirm the greenhouse slide and indicator are
+   removed because both extra-sensor values are missing.
+5. Confirm missing values on the remaining slides render as `--` instead of
+   crashing (no `NaN`, no `undefined`, no JS errors).
+6. Confirm the browser console shows no errors.
 
 Pass criteria:
 - No page crash; missing data shows `--`; the forecast slide is hidden when the
-  forecast is unavailable; failures are isolated.
+  forecast is unavailable; chart and greenhouse slides are omitted when their
+  data is absent; failures are isolated.
 
 ### E. Extras override test
 

@@ -11,6 +11,74 @@ const weatherDataUrl = kioskConfig.weatherDataUrl;
 const curvesJsonUrl = kioskConfig.curvesJsonUrl;
 const forecastJsonUrl = kioskConfig.forecastJsonUrl;
 
+function getCarouselSlide(key) {
+    return $("#weatherCarousel .carousel-inner > [data-carousel-slide]").filter(function() {
+        return this.getAttribute("data-carousel-slide") === key;
+    });
+}
+
+function getCarouselIndicator(key) {
+    return $("#weatherCarousel .carousel-indicators [data-carousel-slide]").filter(function() {
+        return this.getAttribute("data-carousel-slide") === key;
+    });
+}
+
+function syncCarouselIndicators() {
+    var slideIndex = 0;
+    $("#weatherCarousel .carousel-inner > .carousel-item").each(function() {
+        var key = this.getAttribute("data-carousel-slide");
+        var $indicator = getCarouselIndicator(key);
+        $indicator.attr("data-bs-slide-to", slideIndex);
+        $indicator.toggleClass("active", $(this).hasClass("active"));
+        slideIndex++;
+    });
+}
+
+function setCarouselSlideVisible(key, visible) {
+    var $slide = getCarouselSlide(key);
+    var $indicator = getCarouselIndicator(key);
+    if (!$slide.length || !$indicator.length) {
+        console.error("Missing carousel slide or indicator for: " + key);
+        return;
+    }
+
+    if (visible && !$slide.hasClass("carousel-item")) {
+        $slide.removeClass("d-none").addClass("carousel-item");
+        $indicator.show();
+    } else if (!visible && $slide.hasClass("carousel-item")) {
+        if ($slide.hasClass("active")) {
+            var $replacement = $("#weatherCarousel .carousel-inner > .carousel-item").not($slide).first();
+            if (!$replacement.length) {
+                console.error("Cannot hide the last visible carousel slide: " + key);
+                return;
+            }
+            $slide.removeClass("active");
+            $replacement.addClass("active");
+        }
+        $slide.removeClass("carousel-item active").addClass("d-none");
+        $indicator.hide();
+    }
+
+    syncCarouselIndicators();
+}
+
+function hasNumericValue(value) {
+    return typeof value === "number" && Number.isFinite(value);
+}
+
+function hasChartData(results) {
+    var chartedFields = ["temp", "dewpoint", "windchill", "heat_index"];
+    return results && Array.isArray(results.last24) && results.last24.some(function(row) {
+        return row && chartedFields.some(function(field) {
+            return hasNumericValue(row[field]);
+        });
+    });
+}
+
+setCarouselSlideVisible("history", false);
+setCarouselSlideVisible("greenhouse", false);
+setCarouselSlideVisible("forecast", false);
+
 // page prep: hide the warning banner and set auto-refresh timeouts
 $(document).ready(function(){
     $("#warning-header").hide();
@@ -69,6 +137,10 @@ function getCurrentWeatherData() {
                 var lastUpdate = result.current.datetime;
                 var humidity = result.current.humidity;
                 var currentHumidity2 = result.current.humidity2;
+                setCarouselSlideVisible(
+                    "greenhouse",
+                    hasNumericValue(currentTemperature2) || hasNumericValue(currentHumidity2)
+                );
                 var wind_chill = result.current.wind_chill; // not used
                 var heat_index = result.current.heat_index; // not used
                 var dewpoint = result.current.dewpoint;
@@ -175,6 +247,11 @@ function drawLineChart() {
         url: curvesJsonUrl,
         dataType: 'json',
         success: function (results) {
+        if (!hasChartData(results)) {
+            setCarouselSlideVisible("history", false);
+            return;
+        }
+        setCarouselSlideVisible("history", true);
         var processedData = processData(results.last24);
         var lineData = {
             labels: processedData.labels,
@@ -256,9 +333,10 @@ function drawLineChart() {
         });
         },
         error:(e) => {
-            console.error("Error fetching current weather data: ", e);
+            console.error("Error fetching curve data: ", e);
+            setCarouselSlideVisible("history", false);
             if (typeof showWarning === 'function') {
-                showWarning('Unable to load current weather data. Please check your connection or source server.');
+                showWarning('Unable to load chart data. Please check your connection or source server.');
             }
         }
     });
@@ -304,26 +382,6 @@ drawLineChart();
 // hail = Hail
 //
 
-// Show or hide the forecast carousel slide and its indicator.
-function setForecastSlideVisible(visible) {
-    var $slide = $(".carousel-item[name='forecast']");
-    var $indicator = $("#weatherCarousel .carousel-indicators [data-bs-slide-to='5']");
-    if (visible) {
-        $slide.show();
-        $indicator.show();
-    } else {
-        // If the hidden slide happens to be the active one, move to the first.
-        if ($slide.hasClass("active")) {
-            $slide.removeClass("active");
-            $(".carousel-item").first().addClass("active");
-            $("#weatherCarousel .carousel-indicators li").removeClass("active");
-            $("#weatherCarousel .carousel-indicators [data-bs-slide-to='0']").addClass("active");
-        }
-        $slide.hide();
-        $indicator.hide();
-    }
-}
-
 function getForecastData() {
     $.ajax({
         url: forecastJsonUrl,
@@ -334,12 +392,12 @@ function getForecastData() {
                 // When the forecast extension isn't installed, the template
                 // emits {"available": false}; hide the forecast slide instead
                 // of erroring on the missing forecast array.
-                if (!result || result.available === false || !result.forecast) {
+                if (!result || result.available !== true || !Array.isArray(result.forecast) || !result.forecast.length) {
                     console.log("Forecast data unavailable; hiding forecast slide.");
-                    setForecastSlideVisible(false);
+                    setCarouselSlideVisible("forecast", false);
                     return;
                 }
-                setForecastSlideVisible(true);
+                setCarouselSlideVisible("forecast", true);
                 var forecastData = result.forecast;
                 // Remove old data
                 $("#forecastTable tbody tr").each(function() {
@@ -487,7 +545,11 @@ function getForecastData() {
                     }
                     $("#forecastrow8").append($(tdtext));
                 }
-            }
+            },
+        error: function(error) {
+            console.error("Error fetching forecast data:", error);
+            setCarouselSlideVisible("forecast", false);
+        }
     });
 };
 getForecastData();

@@ -75,15 +75,15 @@
         </div>
         <div id="weatherCarousel" class="carousel slide" data-bs-ride="carousel">
             <ol class="carousel-indicators">
-                <li data-bs-target="#weatherCarousel" data-bs-slide-to="0" class="active"></li>
-                <li data-bs-target="#weatherCarousel" data-bs-slide-to="1"></li>
-                <li data-bs-target="#weatherCarousel" data-bs-slide-to="2"></li>
-                <li data-bs-target="#weatherCarousel" data-bs-slide-to="3"></li>
-                <li data-bs-target="#weatherCarousel" data-bs-slide-to="4"></li>
-                <li data-bs-target="#weatherCarousel" data-bs-slide-to="5"></li>
+                <li data-carousel-slide="outdoor" data-bs-target="#weatherCarousel" data-bs-slide-to="0" class="active"></li>
+                <li data-carousel-slide="history" data-bs-target="#weatherCarousel" data-bs-slide-to="1"></li>
+                <li data-carousel-slide="wind" data-bs-target="#weatherCarousel" data-bs-slide-to="2"></li>
+                <li data-carousel-slide="highs-lows" data-bs-target="#weatherCarousel" data-bs-slide-to="3"></li>
+                <li data-carousel-slide="greenhouse" data-bs-target="#weatherCarousel" data-bs-slide-to="4"></li>
+                <li data-carousel-slide="forecast" data-bs-target="#weatherCarousel" data-bs-slide-to="5"></li>
             </ol>
             <div class="carousel-inner">
-                <div class="carousel-item active">
+                <div class="carousel-item active" data-carousel-slide="outdoor">
                     <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"
                         focusable="false">
                         <rect width="100%" height="100%" fill="#333" />
@@ -115,7 +115,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item">
+                <div class="carousel-item" data-carousel-slide="history">
                     <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
                         <rect width="100%" height="100%" fill="#1a1a1a" />
                     </svg>
@@ -125,7 +125,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item">
+                <div class="carousel-item" data-carousel-slide="wind">
                     <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"
                         focusable="false">
                         <rect width="100%" height="100%" fill="#737" />
@@ -159,7 +159,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item">
+                <div class="carousel-item" data-carousel-slide="highs-lows">
                     <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"
                         focusable="false">
                         <rect width="100%" height="100%" fill="#337" />
@@ -199,7 +199,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item">
+                <div class="carousel-item" data-carousel-slide="greenhouse">
                     <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"
                         focusable="false">
                         <rect width="100%" height="100%" fill="#373" />
@@ -224,7 +224,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item" name="forecast">
+                <div class="carousel-item" data-carousel-slide="forecast">
                     <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"
                         focusable="false">
                         <rect width="100%" height="100%" fill="#337" />
