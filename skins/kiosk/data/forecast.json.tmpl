@@ -3,7 +3,7 @@
 ## installed (or has no periods), emit a valid minimal {"available": false}.
 #encoding UTF-8
 #if not $varExists('forecast')
-{"available": false}
+{"available": false, "reason": "no forecast search list (add user.forecast.ForecastVariables)"}
 #else
 #import time
 #set $t0 = time.time()

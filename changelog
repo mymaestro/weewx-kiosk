@@ -1,6 +1,9 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * Made the forecast search-list extension opt-in so installations without the
+    optional forecast package can still generate kiosk reports. Documented how
+    to enable it in weewx.conf when the package is installed.
   Phase 1: restructure, vendor dependencies, fix data templates.
   * Restructured into the standard WeeWX extension layout: skin files now live
     under skins/kiosk/, screenshots under docs/screenshots/, and dev fixtures
@@ -34,3 +37,6 @@ Unreleased (branch: next)
 
 0.1.0
   * Original kitchen kiosk (tagged v0.1.0).
+
+0.1.1
+  * Template doesn't create blank carousel page if data doesn't exist

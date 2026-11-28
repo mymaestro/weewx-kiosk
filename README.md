@@ -121,6 +121,26 @@ Set these under the `[[kiosk]]` report stanza using `[[[Extras]]]`:
 
 Defaults are already provided in `skin.conf`, so this section is optional.
 
+## Optional forecast extension
+
+The forecast integration is optional. Without a forecast extension, the kiosk
+still generates `data/forecast.json` with `"available": false`, and hides the
+forecast slide. If you have installed an extension that provides
+`user.forecast.ForecastVariables`, enable it for the kiosk report in
+`weewx.conf`:
+
+```ini
+[StdReport]
+    [[kiosk]]
+        [[[CheetahGenerator]]]
+            search_list_extensions = user.forecast.ForecastVariables
+```
+
+Only add this setting after installing the forecast extension; otherwise WeeWX
+cannot import the configured module during report generation. If this setting
+already has other entries in your configuration, keep them and append the
+forecast class as a comma-separated entry.
+
 ## Notes
 - Forecast output depends on your forecast extension providing `$forecast` variables used by `data/forecast.json.tmpl`. When the forecast extension isn't installed, `data/forecast.json` is still valid JSON (`{"available": false}`) and the forecast slide is hidden automatically.
 

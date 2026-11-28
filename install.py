@@ -45,7 +45,7 @@ def loader():
 class KioskInstaller(ExtensionInstaller):
     def __init__(self):
         super(KioskInstaller, self).__init__(
-            version="0.1.0",
+            version="0.1.1",
             name="kiosk",
             description="Big-screen weather display skin for WeeWX",
             author="Warren Gill",
