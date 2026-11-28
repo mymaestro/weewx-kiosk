@@ -1,9 +1,13 @@
 kiosk changelog
 
 Unreleased (branch: next)
-  * Made the forecast search-list extension opt-in so installations without the
-    optional forecast package can still generate kiosk reports. Documented how
-    to enable it in weewx.conf when the package is installed.
+  * Forecast support is now automatic and optional: the new search list
+    extension user.kiosk_forecast.KioskForecast (bin/user/kiosk_forecast.py)
+    passes through user.forecast.ForecastVariables when the forecast extension
+    is installed and adds nothing when it isn't, so the kiosk report never
+    fails on a missing forecast extension and no weewx.conf edit is needed.
+    forecast.json now says why it is unavailable ("reason", plus "source" when
+    there are no forecast periods).
   Phase 1: restructure, vendor dependencies, fix data templates.
   * Restructured into the standard WeeWX extension layout: skin files now live
     under skins/kiosk/, screenshots under docs/screenshots/, and dev fixtures

@@ -3,7 +3,7 @@
 ## installed (or has no periods), emit a valid minimal {"available": false}.
 #encoding UTF-8
 #if not $varExists('forecast')
-{"available": false, "reason": "no forecast search list (add user.forecast.ForecastVariables)"}
+{"available": false, "reason": "forecast extension not available"}
 #else
 #import time
 #set $t0 = time.time()
@@ -33,7 +33,7 @@
 #set $num_periods = $num_days * 24
 #set $periods = $forecast.weather_periods($forecast_source, max_events=$num_periods)
 #if not len($periods)
-{"available": false}
+{"available": false, "reason": "no forecast periods", "source": "$forecast_source"}
 #else
 #set $start_ts = $t0
 {

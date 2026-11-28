@@ -123,26 +123,28 @@ Defaults are already provided in `skin.conf`, so this section is optional.
 
 ## Optional forecast extension
 
-The forecast integration is optional. Without a forecast extension, the kiosk
-still generates `data/forecast.json` with `"available": false`, and hides the
-forecast slide. If you have installed an extension that provides
-`user.forecast.ForecastVariables`, enable it for the kiosk report in
-`weewx.conf`:
+The forecast slide uses the [forecast extension](https://github.com/matthewwall/weewx-forecast)
+if it is installed, and hides itself if it isn't. There is nothing to configure
+either way, and the two extensions can be installed in any order.
 
-```ini
-[StdReport]
-    [[kiosk]]
-        [[[CheetahGenerator]]]
-            search_list_extensions = user.forecast.ForecastVariables
-```
+The kiosk ships a small search list extension, `user.kiosk_forecast.KioskForecast`
+(in `bin/user/kiosk_forecast.py`), which `skin.conf` always loads. If
+`user.forecast` can be imported, it provides `$forecast` to the templates;
+otherwise it adds nothing and logs one INFO line. `data/forecast.json` then
+contains `{"available": false, "reason": "..."}` and the slide is hidden:
 
-Only add this setting after installing the forecast extension; otherwise WeeWX
-cannot import the configured module during report generation. If this setting
-already has other entries in your configuration, keep them and append the
-forecast class as a comma-separated entry.
+| `reason` | Meaning |
+|---|---|
+| `forecast extension not available` | `user.forecast` is not installed or failed to load (see the log) |
+| `no forecast periods` | The extension is installed but has no current forecast for `source` (default `NWS`) |
+
+If you followed older instructions and added
+`search_list_extensions = user.forecast.ForecastVariables` to the kiosk report
+in `weewx.conf`, remove it: it overrides the skin's setting, and it makes the
+whole kiosk report fail if the forecast extension is ever uninstalled.
 
 ## Notes
-- Forecast output depends on your forecast extension providing `$forecast` variables used by `data/forecast.json.tmpl`. When the forecast extension isn't installed, `data/forecast.json` is still valid JSON (`{"available": false}`) and the forecast slide is hidden automatically.
+- Forecast output is optional; see [Optional forecast extension](#optional-forecast-extension).
 
 ## Project planning and QA
 - See `TODO.md` for the prioritized backlog.

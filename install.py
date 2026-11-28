@@ -35,6 +35,8 @@ def _skin_files():
         file_list.append((rel_dir, sources))
 
     file_list.sort(key=lambda entry: entry[0])
+    # Search list extension that makes the forecast extension optional.
+    file_list.append(("bin/user", ["bin/user/kiosk_forecast.py"]))
     return file_list
 
 
