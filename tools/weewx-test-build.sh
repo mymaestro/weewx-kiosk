@@ -9,8 +9,7 @@ Usage: weewx-test-build.sh [options]
 Build and install the kiosk extension in an isolated WeeWX test station.
 
 Options:
-  --repo PATH                 Kiosk checkout (default: ../kiosk next to this
-                              script's directory)
+  --repo PATH                 Kiosk checkout (default: the repository containing this script)
   --venv PATH                 WeeWX virtual environment (default: ~/weewx-venv)
   --station-root PATH         Station directory (default: ~/weewx-data, where weewxd
                               and weectl look without --config)
@@ -33,7 +32,7 @@ EOF
 #
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="${KIOSK_REPO:-$SCRIPT_DIR/../kiosk}"
+REPO_ROOT="${KIOSK_REPO:-$SCRIPT_DIR/..}"
 VENV="${WEEWX_VENV:-$HOME/weewx-venv}"
 STATION_ROOT="${WEEWX_TEST_ROOT:-$HOME/weewx-data}"
 FORECAST_EXTENSION="${FORECAST_EXTENSION:-}"
