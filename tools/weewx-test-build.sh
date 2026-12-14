@@ -9,33 +9,41 @@ Usage: weewx-test-build.sh [options]
 Build and install the kiosk extension in an isolated WeeWX test station.
 
 Options:
-  --repo PATH                 Kiosk checkout (default: the repository containing this script)
+  --repo PATH                 Kiosk checkout (default: the repository this
+                              script is in)
   --venv PATH                 WeeWX virtual environment (default: ~/weewx-venv)
   --station-root PATH         Station directory (default: ~/weewx-data, where weewxd
                               and weectl look without --config)
-  --forecast-extension PATH   Optional forecast extension archive or directory
+  --extension PATH|URL        A WeeWX extension to install with weectl: archive,
+                              directory or URL. Repeat for more than one.
+                              (--forecast-extension is the same option.)
+  --pip-package SPEC          A Python package to pip install into the venv, for
+                              extensions that install with pip instead of weectl,
+                              e.g. git+https://github.com/felddy/weewx-home-assistant@v1.3.2
+                              Repeat for more than one.
+  --sim-mode MODE             Simulator mode: generator (default; makes data fast,
+                              with timestamps running ahead of the clock) or
+                              simulator (real time; use it for a lab primary)
   --overrides PATH            weewx.conf-style settings merged in after the
                               extensions are installed: API keys, station IDs,
                               anything else (default:
                               ~/.config/weewx-test/overrides.conf, if it exists)
   --run-seconds N             How long to run weewxd (default: 5, or 90 with
-                              a forecast extension so the first download can
-                              finish)
+                              extensions, so a first download or replication
+                              catch-up can finish)
   --package-only              Build the extension archive without installing or running WeeWX
   -h, --help                  Show this help
 EOF
 }
 
-#
-# sudo weectl extension uninstall MQTTPublish
-# sudo weectl extension install https://github.com/weewx-mqtt/publish/archive/refs/tags/v2.0.0-rc01b.zip
-#
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="${KIOSK_REPO:-$SCRIPT_DIR/..}"
 VENV="${WEEWX_VENV:-$HOME/weewx-venv}"
 STATION_ROOT="${WEEWX_TEST_ROOT:-$HOME/weewx-data}"
-FORECAST_EXTENSION="${FORECAST_EXTENSION:-}"
+EXTENSIONS=()
+[[ -n "${FORECAST_EXTENSION:-}" ]] && EXTENSIONS+=("$FORECAST_EXTENSION")
+PIP_PACKAGES=()
+SIM_MODE=generator
 DEFAULT_OVERRIDES="$HOME/.config/weewx-test/overrides.conf"
 OVERRIDES="${WEEWX_TEST_OVERRIDES:-}"
 RUN_SECONDS="${WEEWX_TEST_RUN_SECONDS:-}"
@@ -55,8 +63,16 @@ while (($#)); do
       STATION_ROOT="$2"
       shift 2
       ;;
-    --forecast-extension)
-      FORECAST_EXTENSION="$2"
+    --extension|--forecast-extension)
+      EXTENSIONS+=("$2")
+      shift 2
+      ;;
+    --pip-package)
+      PIP_PACKAGES+=("$2")
+      shift 2
+      ;;
+    --sim-mode)
+      SIM_MODE="$2"
       shift 2
       ;;
     --overrides)
@@ -98,8 +114,20 @@ elif [[ -f "$DEFAULT_OVERRIDES" ]]; then
   OVERRIDES="$DEFAULT_OVERRIDES"
 fi
 
+if [[ "$SIM_MODE" != generator && "$SIM_MODE" != simulator ]]; then
+  echo "--sim-mode must be generator or simulator" >&2
+  exit 2
+fi
+
+for ext in "${EXTENSIONS[@]}"; do
+  if [[ "$ext" != *://* && ! -e "$ext" ]]; then
+    echo "Extension not found: $ext" >&2
+    exit 1
+  fi
+done
+
 if [[ -z "$RUN_SECONDS" ]]; then
-  if [[ -n "$FORECAST_EXTENSION" ]]; then RUN_SECONDS=90; else RUN_SECONDS=5; fi
+  if (( ${#EXTENSIONS[@]} + ${#PIP_PACKAGES[@]} )); then RUN_SECONDS=90; else RUN_SECONDS=5; fi
 fi
 
 for required in install.py skins/kiosk bin/user/kiosk_forecast.py; do
@@ -138,6 +166,10 @@ fi
 source "$VENV/bin/activate"
 python -m pip install --upgrade pip
 python -m pip install --upgrade weewx
+for pkg in "${PIP_PACKAGES[@]}"; do
+  echo "Installing Python package: $pkg"
+  python -m pip install --upgrade "$pkg"
+done
 
 CONF="$STATION_ROOT/weewx.conf"
 if [[ -f "$CONF" ]]; then
@@ -157,17 +189,13 @@ else
 fi
 
 sed -i \
-  '/^\[Simulator\]/,/^ *\[/ s/^ *mode = .*/    mode = generator/' \
+  "/^\[Simulator\]/,/^ *\[/ s/^ *mode = .*/    mode = $SIM_MODE/" \
   "$CONF"
 
-if [[ -n "$FORECAST_EXTENSION" ]]; then
-  if [[ ! -e "$FORECAST_EXTENSION" ]]; then
-    echo "Forecast extension not found: $FORECAST_EXTENSION" >&2
-    exit 1
-  fi
-  echo "Installing forecast extension: $FORECAST_EXTENSION"
-  weectl extension install "$FORECAST_EXTENSION" --config="$CONF" --yes
-fi
+for ext in "${EXTENSIONS[@]}"; do
+  echo "Installing extension: $ext"
+  weectl extension install "$ext" --config="$CONF" --yes
+done
 
 echo "Installing kiosk extension"
 weectl extension install "$KIOSK_ARCHIVE" --config="$CONF" --yes
