@@ -1,0 +1,322 @@
+/* Kiosk layout: a fixed wind compass on the left, rotating slides on the right.
+   Sized in viewport units so it fills whatever screen it's on and stays
+   readable from across the room. */
+
+:root {
+  --kiosk-bg: #161616;
+  --kiosk-panel: #1f1f1f;
+  --kiosk-divider: #333;
+  --kiosk-text: #f2f2f2;
+  --kiosk-muted: #9b9b9b;
+  --kiosk-faint: #5c5c5c;
+  --kiosk-accent: #5ccaa3;        /* wind arrow */
+  --kiosk-accent-dim: #2f6e5a;    /* wind trail */
+  --kiosk-line: #5b7c9e;          /* temperature graph line */
+  --kiosk-area: #262d36;          /* temperature graph fill */
+  --kiosk-warn: #b3261e;
+  --kiosk-nav-h: 3.25rem;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* The page is a column: navbar, any banners, then the panels take the rest of
+   the screen, so nothing runs off the bottom when a banner appears. */
+body.kiosk {
+  margin: 0;
+  background: var(--kiosk-bg);
+  color: var(--kiosk-text);
+  overflow: hidden;
+  height: 100vh;
+  padding-top: var(--kiosk-nav-h);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+body.kiosk > main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kiosk .navbar {
+  min-height: var(--kiosk-nav-h);
+  background: #0e0e0e !important;
+}
+
+.kiosk .navbar-brand {
+  font-size: 1.15rem;
+}
+
+.kiosk-clock {
+  color: var(--kiosk-muted);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Error messages from showWarning(), and the rain banner. */
+.kiosk-warning {
+  background: var(--kiosk-warn);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(1.2rem, 3.2vh, 2.4rem);
+  padding: .4rem 1rem;
+}
+
+.kiosk-panels {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  margin: 1.5vh 1.5vw;
+}
+
+.kiosk-panels > section {
+  background: var(--kiosk-panel);
+  min-height: 0;
+}
+
+.kiosk-wind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.2rem 0 0 1.2rem;
+  border-right: 1px solid var(--kiosk-divider);
+}
+
+.kiosk-slides {
+  border-radius: 0 1.2rem 1.2rem 0;
+  overflow: hidden;
+}
+
+/* ---- compass ------------------------------------------------------------ */
+
+#compass {
+  width: min(34vw, 68vh);
+  aspect-ratio: 1;
+}
+
+.compass-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.compass-ring {
+  fill: none;
+  stroke: #555;
+  stroke-width: 2.5;
+}
+
+.compass-tick {
+  stroke: #777;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.compass-north {
+  fill: var(--kiosk-faint);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.compass-trail {
+  stroke: var(--kiosk-accent-dim);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.compass-arrow {
+  fill: var(--kiosk-accent);
+}
+
+.compass-speed {
+  fill: var(--kiosk-text);
+  font-size: 46px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.compass-speed.compass-calm {
+  font-size: 34px;
+  fill: var(--kiosk-muted);
+}
+
+.compass-sub {
+  fill: var(--kiosk-muted);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+
+/* ---- slides ------------------------------------------------------------- */
+
+.kiosk-slides .carousel,
+.kiosk-slides .carousel-inner,
+.kiosk-slides .carousel-item {
+  height: 100%;
+}
+
+.kiosk-slide {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4vh 4vw 7vh;
+}
+
+.kiosk-hero {
+  font-size: min(30vh, 17vw);
+  line-height: .95;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kiosk-hero-sm {
+  font-size: min(20vh, 12vw);
+}
+
+.kiosk-caption {
+  color: var(--kiosk-muted);
+  font-size: min(5vh, 3.2vw);
+  margin-top: 1.5vh;
+  white-space: nowrap;
+}
+
+.kiosk-detail {
+  color: var(--kiosk-faint);
+  font-size: min(3.2vh, 2vw);
+  margin-top: 2vh;
+  white-space: nowrap;
+}
+
+.kiosk-title {
+  color: var(--kiosk-muted);
+  font-size: min(3.6vh, 2.2vw);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 1vh;
+}
+
+/* Graph slide: numbers on top, the graph along the bottom. */
+.kiosk-slide-graph {
+  justify-content: flex-start;
+  padding-top: 7vh;
+}
+
+#tempGraph {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+}
+
+.graph-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.graph-area {
+  fill: var(--kiosk-area);
+}
+
+.graph-line {
+  fill: none;
+  stroke: var(--kiosk-line);
+  stroke-width: 3;
+}
+
+.graph-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.graph-label {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  color: var(--kiosk-muted);
+  font-size: min(3.2vh, 2vw);
+}
+
+.graph-label.graph-low {
+  transform: translate(-50%, 25%);
+}
+
+.graph-dot {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -.55rem 0 0 -.55rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Forecast: one row per day. */
+.forecast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: min(5.2vh, 3vw);
+}
+
+.forecast-list li {
+  display: grid;
+  grid-template-columns: 3.2em 1.6em 1fr auto;
+  align-items: baseline;
+  gap: .6em;
+  padding: .35em 0;
+  border-bottom: 1px solid var(--kiosk-divider);
+  white-space: nowrap;
+}
+
+.forecast-list li:last-child {
+  border-bottom: 0;
+}
+
+.forecast-day {
+  color: var(--kiosk-text);
+}
+
+.forecast-icon {
+  color: var(--kiosk-muted);
+  text-align: center;
+}
+
+.forecast-temps {
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-temps .lo {
+  color: var(--kiosk-muted);
+}
+
+.forecast-precip {
+  color: var(--kiosk-line);
+  font-size: .75em;
+  text-align: right;
+  min-width: 3.5em;
+}
+
+/* Slide indicators: small and out of the way. */
+.kiosk-slides .carousel-indicators {
+  margin-bottom: 1.5vh;
+}
+
+.kiosk-slides .carousel-indicators [data-bs-target] {
+  width: 1.6rem;
+  height: 4px;
+}
+
+/* Live/5-min badge next to the update time. */
+#liveStatus {
+  font-size: .7rem;
+  vertical-align: middle;
+}

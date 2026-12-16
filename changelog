@@ -1,6 +1,19 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * New layout: a fixed wind compass on the left (arrow, speed, 10-minute
+    gust, "Calm", and with live MQTT a trail of recent directions), and the
+    right side rotating through temperature, the last 24 hours, rain,
+    forecast and greenhouse. Sized to the screen in viewport units.
+  * The 24-hour chart is now a small SVG area graph with the high and low
+    labelled and a dot at the latest reading (live with MQTT). Chart.js and
+    its two plugins are no longer used and have been removed.
+  * js/display.js draws everything on screen; charts.js (JSON) and live.js
+    (MQTT) both feed it WeeWX field names, and elements use data-field
+    attributes instead of one ID per value.
+  * Rain slide: today's rain, current and peak rate, month and year totals.
+    Rain banner while it's raining. Forecast is a 5-day list.
+  * css/kiosk.css replaces css/carousel.css. CSS is copy_always.
   * Optional live readings over MQTT (js/live.js, js/mqtt-live.js, vendored
     MQTT.js 5.18.0). With mqtt_url set in [Extras], current conditions update
     with every packet from weewx-mqtt/publish, matthewwall/weewx-mqtt (json)

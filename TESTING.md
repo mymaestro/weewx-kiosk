@@ -67,7 +67,8 @@ Pass criteria:
 ### B. Current conditions mapping test
 
 1. Verify key fields render from `weather.json`:
-   - outdoor temp, feels-like, humidity, wind, barometer, dewpoint
+   - temperature, feels-like, humidity, barometer, dew point
+   - the wind compass: speed, direction arrow, gust; "Calm" when the wind is under 0.5 mph
 2. Confirm timestamps update and current time display ticks every minute.
 
 Pass criteria:
@@ -75,8 +76,9 @@ Pass criteria:
 
 ### C. Chart and forecast test
 
-1. Verify 24-hour chart renders from `curves.json`.
-2. Verify forecast table renders from `forecast.json`.
+1. Verify the 24-hour graph renders from `curves.json`, with the high and low
+   labelled and a dot at the latest reading.
+2. Verify the forecast list renders from `forecast.json` (up to 5 days).
 3. Confirm weather icon mapping appears reasonable for representative forecast codes.
 
 Pass criteria:

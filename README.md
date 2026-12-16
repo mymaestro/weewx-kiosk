@@ -13,11 +13,14 @@ This is not an aircraft cockpit and it is not a dense history dashboard. `kiosk`
 
 ## Screenshots
 
-![Main kiosk display](docs/screenshots/kiosk.png)
+The wind compass stays on the left; the right side rotates through temperature,
+the last 24 hours, rain, the forecast and (if you have one) a greenhouse sensor.
 
-![High/low and forecast view](docs/screenshots/hilow.png)
+![Temperature, with the wind compass](docs/screenshots/kiosk.png)
 
-![Forecast panel](docs/screenshots/forecast.png)
+![The last 24 hours](docs/screenshots/history.png)
+
+![Forecast](docs/screenshots/forecast.png)
 
 ## What it generates
 - `index.html` (dashboard page)
@@ -40,8 +43,9 @@ skins/kiosk/
   skin.conf
   index.html.tmpl
   data/                    weather.json.tmpl, curves.json.tmpl, forecast.json.tmpl
-  js/                      charts.js, appConfig.js.tmpl
-  css/                     carousel.css, weather-icons.css
+  js/                      display.js (what's on screen), charts.js (JSON reports),
+                           live.js + mqtt-live.js (optional MQTT), appConfig.js.tmpl
+  css/                     kiosk.css, weather-icons.css
   font/                    weather-icon webfonts
   vendor/                  vendored third-party JS/CSS (see vendor/VERSIONS.md)
 dev/
@@ -49,8 +53,8 @@ dev/
   README.md
 ```
 
-All third-party JavaScript and CSS (Bootstrap, jQuery, Chart.js, and two
-Chart.js plugins) is vendored under `skins/kiosk/vendor/` and loaded locally, so
+All third-party JavaScript and CSS (Bootstrap, jQuery and, for the optional live
+readings, MQTT.js) is vendored under `skins/kiosk/vendor/` and loaded locally, so
 the kiosk works with flaky or no internet. See
 [`skins/kiosk/vendor/VERSIONS.md`](skins/kiosk/vendor/VERSIONS.md) for versions,
 sources, and licenses.

@@ -13,8 +13,8 @@
         return;
     }
     var $status = $('#liveStatus');
-    if (!window.mqtt || !window.KioskLive) {
-        console.error('Live MQTT readings are configured, but mqtt.min.js or mqtt-live.js did not load.');
+    if (!window.mqtt || !window.KioskLive || !window.KioskDisplay) {
+        console.error('Live MQTT readings are configured, but mqtt.min.js, mqtt-live.js or display.js did not load.');
         return;
     }
 
@@ -45,17 +45,10 @@
         }
     }
 
-    function num(value, decimals) {
-        return (typeof value === 'number' && Number.isFinite(value)) ? value.toFixed(decimals) : null;
-    }
-
-    // Only overwrite an element when there's a value: a field this station
-    // doesn't publish keeps what the JSON report put there.
-    function put(id, text) {
-        if (text !== null && text !== undefined) {
-            $('#' + id).text(text);
-        }
-    }
+    // The fields a live packet can update. Anything else (highs, lows, monthly
+    // rain, the forecast) stays as the JSON report has it.
+    var LIVE_FIELDS = ['dateTime', 'outTemp', 'appTemp', 'outHumidity', 'dewpoint', 'barometer',
+        'rainRate', 'dayRain', 'extraTemp1', 'extraHumid1'];
 
     function render() {
         renderTimer = null;
@@ -70,39 +63,20 @@
         }
         wasLive = true;
 
-        var r = latest;
-        var temp = num(r.outTemp, 1);
-        put('currentTemperature', temp);
-        put('currentTemperature3', temp);
-        put('feelslikeTemperature', num(r.appTemp, 1));
-        var humidity = num(r.outHumidity, 0);
-        put('humidity', humidity === null ? null : humidity + '%');
-        put('humidity2', humidity === null ? null : humidity + '%');
-        put('dewpoint', num(r.dewpoint, 1));
-        put('barometer', num(r.barometer, 1));
-        put('rain_rate', num(r.rainRate, 2));
-        if (typeof r.rainRate === 'number') {
-            (r.rainRate > 0) ? $('#warning-header').show() : $('#warning-header').hide();
-        }
-
+        var values = {};
+        LIVE_FIELDS.forEach(function (field) {
+            // Only fields this packet carries: a station that doesn't publish
+            // dayRain, say, keeps the report's value.
+            if (Object.prototype.hasOwnProperty.call(latest, field)) {
+                values[field] = latest[field];
+            }
+        });
+        window.KioskDisplay.update(values);
         var w = wind.summary();
         if (w) {
-            if (w.calm) {
-                put('wind_direction', 'Calm');
-                put('wind_speed', '0');
-            } else {
-                put('wind_direction', KL.compassPoint(w.dir) || '--');
-                put('wind_speed', num(w.speed, 0));
-            }
-            put('gust_speed', num(w.gust, 0));
-            var gustDir = (!w.calm && typeof r.windGustDir === 'number')
-                ? String(Math.round(r.windGustDir) % 360).padStart(3, '0') : '--';
-            put('gust_direction', gustDir);
+            window.KioskDisplay.setWind(w);
         }
-
-        if (typeof r.dateTime === 'number') {
-            $('#lastUpdate').text(new Date(r.dateTime * 1000).toLocaleString());
-        }
+        window.KioskDisplay.setCurrentTemperature(latest.dateTime, latest.outTemp);
     }
 
     // Packets can arrive as many messages at once; draw once they settle.
