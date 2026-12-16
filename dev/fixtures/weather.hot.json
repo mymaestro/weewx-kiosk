@@ -1,0 +1,63 @@
+{
+  "stationInfo": {
+    "stationType": "Vantage Pro2",
+    "stationCity": "Austin, TX",
+    "stationState": "",
+    "stationElevation": "165 feet",
+    "stationLatitude": "30 16' N",
+    "stationLongitude": "97 44' W"
+  },
+  "current": {
+    "datetime": 1795595614,
+    "feelslike": 78.1,
+    "temperature": 78.1,
+    "temptrend": 0.4,
+    "temperature2": 69.1,
+    "wind_chill": 78.1,
+    "humidity": 52,
+    "humidity2": 61,
+    "heat_index": 78.1,
+    "wind_direction": "SSE",
+    "wind_direction_degrees": 158,
+    "wind_speed": 6,
+    "gust_speed": 11,
+    "gust_direction_degrees": 90,
+    "dewpoint": 71.5,
+    "barometer": 30.012,
+    "baromtrend": 0.003,
+    "rain_rate": 0.0,
+    "daily_rain": 0.0,
+    "last24_rain": 0.12,
+    "monthly_rain": 2.45,
+    "total_rain": 28.9,
+    "storm_rain": 0.0
+  },
+  "highs": {
+    "temperature": 80.5,
+    "temperature_time": 1795587214,
+    "humidity": 80,
+    "humidity_time": 1795566814,
+    "dewpoint": 71.5,
+    "dewpoint_time": 1795570414,
+    "windspeed": 14,
+    "windspeed_time": 1795581214,
+    "barometer": 30.145,
+    "barometer_time": 1795563214,
+    "rain_rate": 0.0,
+    "rain_rate_time": null,
+    "heat_index": 79.0,
+    "heat_index_time": 1795584814
+  },
+  "lows": {
+    "temperature": 78.1,
+    "temperature_time": 1795595614,
+    "humidity": 50,
+    "humidity_time": 1795588414,
+    "dewpoint": 71.5,
+    "dewpoint_time": 1795548814,
+    "barometer": 29.98,
+    "barometer_time": 1795592014,
+    "wind_chill": 60.8,
+    "wind_chill_time": 1795541614
+  }
+}

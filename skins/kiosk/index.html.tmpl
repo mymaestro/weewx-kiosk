@@ -49,9 +49,10 @@
                     </div>
                     <div class="carousel-inner">
 
-                        <!-- 1. Temperature -->
+                        <!-- 1. Temperature, over the day's trend -->
                         <div class="carousel-item active" data-carousel-slide="temperature" data-bg="#337">
                             <div class="kiosk-slide">
+                                <div class="temp-graph" aria-hidden="true"></div>
                                 <div class="kiosk-hero"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
                                 <div class="kiosk-caption">feels like <span data-field="appTemp" data-decimals="0" data-suffix="&deg;">--</span></div>
                                 <div class="kiosk-detail">
@@ -63,21 +64,19 @@
                             </div>
                         </div>
 
-                        <!-- 2. Today and the last 24 hours -->
+                        <!-- 2. Today: the same big temperature, over the day's trend -->
                         <div class="carousel-item" data-carousel-slide="history" data-bg="#333">
-                            <div class="kiosk-slide kiosk-slide-graph">
-                                <div class="kiosk-hero kiosk-hero-sm"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
+                            <div class="kiosk-slide">
+                                                                <div class="temp-graph" aria-hidden="true"></div>
+                                <div class="kiosk-hero"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
                                 <div class="kiosk-caption">
-                                    feels like <span data-field="appTemp" data-decimals="0" data-suffix="&deg;">--</span>
-                                    &middot; <span data-field="outHumidity" data-decimals="0" data-suffix="%">--</span>
-                                </div>
-                                <div class="kiosk-detail kiosk-today">
                                     high <span data-field="tempHigh" data-decimals="0" data-suffix="&deg;">--</span>
-                                    at <span data-field="tempHighTime" data-time>--</span>
                                     &middot; low <span data-field="tempLow" data-decimals="0" data-suffix="&deg;">--</span>
-                                    at <span data-field="tempLowTime" data-time>--</span>
                                 </div>
-                                <div id="tempGraph"></div>
+                                <div class="kiosk-detail">
+                                    high at <span data-field="tempHighTime" data-time>--</span>
+                                    &middot; low at <span data-field="tempLowTime" data-time>--</span>
+                                </div>
                             </div>
                         </div>
 

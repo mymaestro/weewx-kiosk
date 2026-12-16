@@ -76,8 +76,10 @@ Pass criteria:
 
 ### C. Chart and forecast test
 
-1. Verify the 24-hour graph renders from `curves.json`, with the high and low
-   labelled and a dot at the latest reading.
+1. Verify the 24-hour graph renders from `curves.json` behind the first two
+   slides, with a dot at the latest reading and no numbers. With the cold or
+   hot fixtures (see `dev/README.md`), a dashed wind chill or heat index line
+   and its legend appear too.
 2. Verify the forecast list renders from `forecast.json` (up to 5 days).
 3. Confirm weather icon mapping appears reasonable for representative forecast codes.
 

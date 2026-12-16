@@ -26,6 +26,8 @@ is absent — as it is in a fresh checkout — `js/charts.js` falls back to the 
 | `weather.nulls.json` | Current conditions with missing values (`null`) |
 | `curves.nulls.json` | Series with missing values (`null`) |
 | `forecast.unavailable.json` | Forecast extension not installed (`{"available": false}`) |
+| `weather.cold.json` + `curves.cold.json` | A cold, windy day: the graph shows a wind chill line |
+| `weather.hot.json` + `curves.hot.json` | A hot, humid day: the graph shows a heat index line |
 
 ## Serve it
 
@@ -51,6 +53,18 @@ prefer a clean URL:
 
 ```bash
 cp index.html.tmpl index.html   # optional
+```
+
+### Try a cold or hot day
+
+The temperature graph adds a dashed wind chill or heat index line when it
+differs from the temperature by 3°F or more. The normal fixtures are mild, so
+there's no second line; these pairs show each case:
+
+```bash
+cp dev/fixtures/weather.cold.json  skins/kiosk/data/weather.json
+cp dev/fixtures/curves.cold.json   skins/kiosk/data/curves.json
+# or weather.hot.json / curves.hot.json
 ```
 
 ### Try the degraded cases

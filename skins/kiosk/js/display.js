@@ -149,24 +149,46 @@
             hasWind ? 'Wind ' + Math.round(wind.speed) + ' mph from ' + (compassPoint(wind.dir) || 'unknown') : 'Wind unknown');
     }
 
-    // ---- 24-hour temperature graph -----------------------------------------
+    // ---- the day's trend ----------------------------------------------------
+    // Drawn into every .temp-graph element (behind the first two slides): the
+    // temperature, plus wind chill or heat index when either differs enough
+    // from it to matter. No numbers, just the shape and a dot for now.
 
-    var series = [];    // [{t, v}] from the report
+    var series = [];     // [{t, v, wc, hi}] from the report
     var livePoint = null;
 
-    // rows: curves.json last24 ([{datetime, temp}, ...]).
+    // Show the wind chill or heat index line when it differs from the
+    // temperature by at least this much (F) somewhere in the 24 hours.
+    var FEELS_MIN_DIFF = 3;
+
+    // rows: curves.json last24 ([{datetime, temp, windchill, heat_index}, ...]).
     function setTemperatureSeries(rows) {
         series = (rows || []).filter(function (r) {
             return r && isNum(r.datetime) && isNum(r.temp);
-        }).map(function (r) { return { t: r.datetime, v: r.temp }; });
-        drawGraph();
+        }).map(function (r) {
+            return { t: r.datetime, v: r.temp, wc: r.windchill, hi: r.heat_index };
+        });
+        drawGraphs();
         return series.length > 1;
     }
 
     // The latest reading (live or from the report): the dot at the right end.
     function setCurrentTemperature(t, v) {
         livePoint = (isNum(t) && isNum(v)) ? { t: t, v: v } : null;
-        drawGraph();
+        drawGraphs();
+    }
+
+    // Which second line to draw: 'windchill', 'heatindex' or null.
+    function feelsSeries() {
+        var wc = 0, hi = 0;
+        series.forEach(function (p) {
+            if (isNum(p.wc)) { wc = Math.max(wc, p.v - p.wc); }
+            if (isNum(p.hi)) { hi = Math.max(hi, p.hi - p.v); }
+        });
+        if (Math.max(wc, hi) < FEELS_MIN_DIFF) {
+            return null;
+        }
+        return wc >= hi ? 'windchill' : 'heatindex';
     }
 
     // Smooth curve through the points: cardinal spline as cubic Beziers,
@@ -188,11 +210,14 @@
         return d;
     }
 
-    function drawGraph() {
-        var host = document.getElementById('tempGraph');
-        if (!host) {
-            return;
+    function drawGraphs() {
+        var hosts = document.querySelectorAll('.temp-graph');
+        for (var i = 0; i < hosts.length; i++) {
+            drawGraph(hosts[i]);
         }
+    }
+
+    function drawGraph(host) {
         while (host.firstChild) {
             host.removeChild(host.firstChild);
         }
@@ -203,49 +228,46 @@
         if (pts.length < 2) {
             return;
         }
-        // Room above for the high label and below for the low label.
-        var W = 1000, H = 300, top = 60, bottom = 60;
-        var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none', class: 'graph-svg', role: 'img' }, host);
-        var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
-        var vals = pts.map(function (p) { return p.v; });
+        var feels = feelsSeries();
+        var feelsKey = feels === 'windchill' ? 'wc' : 'hi';
+        var feelsPts = feels ? series.filter(function (p) { return isNum(p[feelsKey]); }) : [];
+
+        // One scale for both lines, at least 10 degrees tall, so a small change
+        // looks small and a flat day stays flat instead of filling the height.
+        var vals = pts.map(function (p) { return p.v; })
+            .concat(feelsPts.map(function (p) { return p[feelsKey]; }));
         var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
-        // At least 10 degrees tall, so a small change looks small and a flat day
-        // stays flat instead of filling the height.
-        var span = Math.max(vmax - vmin, 10);
-        var mid = (vmax + vmin) / 2;
+        var span = Math.max(vmax - vmin, 10), mid = (vmax + vmin) / 2;
+        var W = 1000, H = 300, top = 20, bottom = 30;
+        var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
         var x = function (t) { return (t1 === t0) ? W : (t - t0) / (t1 - t0) * (W - 12); };
         var y = function (v) { return top + (1 - ((v - (mid - span / 2)) / span)) * (H - top - bottom); };
-        var xy = pts.map(function (p) { return [x(p.t), y(p.v)]; });
 
+        var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none', class: 'graph-svg' }, host);
+        var xy = pts.map(function (p) { return [x(p.t), y(p.v)]; });
         var line = smoothPath(xy);
         svg('path', { d: line + ' L' + xy[xy.length - 1][0].toFixed(1) + ',' + H + ' L0,' + H + ' Z', class: 'graph-area' }, s);
-        svg('path', { d: line, class: 'graph-line', 'vector-effect': 'non-scaling-stroke' }, s);
 
-        // High and low labels, at their points. The text lives in a separate,
-        // unstretched overlay so it isn't distorted by preserveAspectRatio=none.
-        var iMax = vals.indexOf(vmax), iMin = vals.indexOf(vmin);
         var overlay = document.createElement('div');
         overlay.className = 'graph-overlay';
         host.appendChild(overlay);
-        function label(i, cls, text) {
-            var el = document.createElement('span');
-            el.className = 'graph-label ' + cls;
-            el.textContent = text;
-            el.style.left = Math.min(Math.max(xy[i][0] / W * 100, 4), 94) + '%';
-            el.style.top = (xy[i][1] / H * 100) + '%';
-            overlay.appendChild(el);
+
+        if (feelsPts.length > 1) {
+            var fxy = feelsPts.map(function (p) { return [x(p.t), y(p[feelsKey])]; });
+            svg('path', { d: smoothPath(fxy), class: 'graph-line-feels ' + feels, 'vector-effect': 'non-scaling-stroke' }, s);
+            // A small legend (a word, not a number), so the second line isn't a mystery.
+            var label = document.createElement('span');
+            label.className = 'graph-series-label ' + feels;
+            label.textContent = feels === 'windchill' ? 'wind chill' : 'heat index';
+            overlay.appendChild(label);
         }
-        label(iMax, 'graph-high', Math.round(vmax) + '°');
-        if (iMin !== iMax) {
-            label(iMin, 'graph-low', Math.round(vmin) + '°');
-        }
+        svg('path', { d: line, class: 'graph-line', 'vector-effect': 'non-scaling-stroke' }, s);
+
         var end = document.createElement('span');
         end.className = 'graph-dot';
         end.style.left = (xy[xy.length - 1][0] / W * 100) + '%';
         end.style.top = (xy[xy.length - 1][1] / H * 100) + '%';
         overlay.appendChild(end);
-
-        s.setAttribute('aria-label', 'Last 24 hours: high ' + Math.round(vmax) + ', low ' + Math.round(vmin));
     }
 
     root.KioskDisplay = {

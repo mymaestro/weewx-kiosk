@@ -88,7 +88,6 @@ function hasNumericValue(value) {
     return typeof value === "number" && Number.isFinite(value);
 }
 
-setCarouselSlideVisible("history", false);
 setCarouselSlideVisible("greenhouse", false);
 setCarouselSlideVisible("forecast", false);
 
@@ -178,13 +177,13 @@ function drawTemperatureHistory() {
         dataType: 'json',
         success: function (results) {
             console.log("Temperature history refresh at " + new Date());
-            var ok = KioskDisplay.setTemperatureSeries(results && results.last24);
-            setCarouselSlideVisible("history", ok);
+            // The first two slides draw it behind their numbers; with no
+            // history yet they simply have no graph.
+            KioskDisplay.setTemperatureSeries(results && results.last24);
             liveReapply();
         },
         error: function (e) {
             console.error("Error fetching the last 24 hours: ", e);
-            setCarouselSlideVisible("history", false);
         }
     });
 }

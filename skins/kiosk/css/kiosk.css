@@ -206,18 +206,23 @@ body.kiosk > main {
   margin-bottom: 1vh;
 }
 
-/* Graph slide: numbers on top, the graph along the bottom. */
-.kiosk-slide-graph {
-  justify-content: flex-start;
-  padding-top: 7vh;
-}
-
-#tempGraph {
+/* The day's trend, drawn behind the text on the first two slides. No numbers:
+   just the shape, and a dot for now. */
+.temp-graph {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 38%;
+  height: 60%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.kiosk-slide > :not(.temp-graph) {
+  position: relative;
+  z-index: 1;
+  /* Keeps the letters whole where a graph line passes behind them. */
+  text-shadow: 0 0 .6rem rgba(0, 0, 0, .45), 0 0 .15rem rgba(0, 0, 0, .35);
 }
 
 .graph-svg {
@@ -228,39 +233,69 @@ body.kiosk > main {
 }
 
 .graph-area {
-  fill: var(--kiosk-area);
+  fill: rgba(255, 255, 255, .05);
 }
 
 .graph-line {
   fill: none;
-  stroke: var(--kiosk-line);
+  stroke: rgba(210, 228, 245, .38);
   stroke-width: 3;
+}
+
+/* Wind chill (cool) or heat index (warm): a second, fainter line. */
+.graph-line-feels {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+}
+
+.graph-line-feels.windchill {
+  stroke: rgba(140, 205, 255, .45);
+}
+
+.graph-line-feels.heatindex {
+  stroke: rgba(255, 168, 100, .5);
 }
 
 .graph-overlay {
   position: absolute;
   inset: 0;
-  pointer-events: none;
 }
 
-.graph-label {
+/* Legend for the second line, bottom left: clear of the live dot (right)
+   and the slide indicators (centre). */
+.graph-series-label {
   position: absolute;
-  transform: translate(-50%, -130%);
-  color: var(--kiosk-muted);
-  font-size: min(3.2vh, 2vw);
+  left: 2.5%;
+  bottom: 4%;
+  font-size: min(2.6vh, 1.6vw);
+  white-space: nowrap;
 }
 
-.graph-label.graph-low {
-  transform: translate(-50%, 25%);
+.graph-series-label::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  margin-right: .45em;
+  vertical-align: middle;
+  border-top: 3px dashed currentColor;
+}
+
+.graph-series-label.windchill {
+  color: rgba(140, 205, 255, .7);
+}
+
+.graph-series-label.heatindex {
+  color: rgba(255, 168, 100, .75);
 }
 
 .graph-dot {
   position: absolute;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: -.55rem 0 0 -.55rem;
+  width: 1rem;
+  height: 1rem;
+  margin: -.5rem 0 0 -.5rem;
   border-radius: 50%;
-  background: #fff;
+  background: rgba(255, 255, 255, .7);
 }
 
 /* Forecast: one row per day. */
@@ -269,11 +304,6 @@ body.kiosk > main {
   margin: 0;
   padding: 0;
   font-size: min(5.2vh, 3vw);
-}
-
-/* Today's high and low on the graph slide: a little brighter than other detail. */
-.kiosk-today {
-  color: var(--kiosk-muted);
 }
 
 .forecast-list li {

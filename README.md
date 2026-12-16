@@ -14,11 +14,13 @@ This is not an aircraft cockpit and it is not a dense history dashboard. `kiosk`
 ## Screenshots
 
 The wind compass stays on the left; the right side rotates through temperature,
-the last 24 hours, rain, the forecast and (if you have one) a greenhouse sensor.
+today's high and low, rain, the forecast and (if you have one) a greenhouse
+sensor. The first two show the temperature over a faint graph of the last 24
+hours, with a wind chill or heat index line when it matters.
 
-![Temperature, with the wind compass](docs/screenshots/kiosk.png)
+![Temperature on a cold day, with the wind compass and wind chill](docs/screenshots/kiosk.png)
 
-![The last 24 hours](docs/screenshots/history.png)
+![Today's high and low on a hot day, with heat index](docs/screenshots/history.png)
 
 ![Forecast](docs/screenshots/forecast.png)
 
