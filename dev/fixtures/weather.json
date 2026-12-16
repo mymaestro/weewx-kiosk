@@ -33,8 +33,8 @@
     "storm_rain": 0.0
   },
   "highs": {
-    "temperature": 78.4,
-    "temperature_time": 1795584814,
+    "temperature": 66.8,
+    "temperature_time": 1795587214,
     "humidity": 72,
     "humidity_time": 1795566814,
     "dewpoint": 60.1,
@@ -43,14 +43,14 @@
     "windspeed_time": 1795581214,
     "barometer": 30.145,
     "barometer_time": 1795563214,
-    "rain_rate": 0.08,
-    "rain_rate_time": 1795574014,
+    "rain_rate": 0.0,
+    "rain_rate_time": null,
     "heat_index": 79.0,
     "heat_index_time": 1795584814
   },
   "lows": {
-    "temperature": 61.2,
-    "temperature_time": 1795545214,
+    "temperature": 66.0,
+    "temperature_time": 1795595614,
     "humidity": 45,
     "humidity_time": 1795588414,
     "dewpoint": 52.3,

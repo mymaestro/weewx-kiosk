@@ -1,6 +1,11 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * Each slide has its own background color again (data-bg on the slide;
+    navy, grey, purple, slate, green by default), and the whole card fades
+    to it. Muted text and the graph are translucent so they read on any color.
+  * Today's high and low, with times, are back, on the 24-hour slide. With
+    live MQTT, a reading past either moves it immediately.
   * New layout: a fixed wind compass on the left (arrow, speed, 10-minute
     gust, "Calm", and with live MQTT a trail of recent directions), and the
     right side rotating through temperature, the last 24 hours, rain,

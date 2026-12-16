@@ -7,12 +7,13 @@
   --kiosk-panel: #1f1f1f;
   --kiosk-divider: #333;
   --kiosk-text: #f2f2f2;
-  --kiosk-muted: #9b9b9b;
-  --kiosk-faint: #5c5c5c;
+  /* Translucent, so they read on every slide color. */
+  --kiosk-muted: rgba(255, 255, 255, .64);
+  --kiosk-faint: rgba(255, 255, 255, .45);
   --kiosk-accent: #5ccaa3;        /* wind arrow */
   --kiosk-accent-dim: #2f6e5a;    /* wind trail */
-  --kiosk-line: #5b7c9e;          /* temperature graph line */
-  --kiosk-area: #262d36;          /* temperature graph fill */
+  --kiosk-line: rgba(190, 215, 240, .85);   /* temperature graph line */
+  --kiosk-area: rgba(255, 255, 255, .08);   /* temperature graph fill */
   --kiosk-warn: #b3261e;
   --kiosk-nav-h: 3.25rem;
 }
@@ -74,8 +75,11 @@ body.kiosk > main {
   margin: 1.5vh 1.5vw;
 }
 
+/* The whole card takes the color of the slide that's showing (data-bg on each
+   slide, applied by charts.js), and fades between them. */
 .kiosk-panels > section {
-  background: var(--kiosk-panel);
+  background: var(--slide-bg, var(--kiosk-panel));
+  transition: background-color .6s ease;
   min-height: 0;
 }
 
@@ -84,7 +88,7 @@ body.kiosk > main {
   align-items: center;
   justify-content: center;
   border-radius: 1.2rem 0 0 1.2rem;
-  border-right: 1px solid var(--kiosk-divider);
+  border-right: 1px solid rgba(0, 0, 0, .25);
 }
 
 .kiosk-slides {
@@ -107,12 +111,12 @@ body.kiosk > main {
 
 .compass-ring {
   fill: none;
-  stroke: #555;
+  stroke: rgba(255, 255, 255, .3);
   stroke-width: 2.5;
 }
 
 .compass-tick {
-  stroke: #777;
+  stroke: rgba(255, 255, 255, .45);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
@@ -267,13 +271,18 @@ body.kiosk > main {
   font-size: min(5.2vh, 3vw);
 }
 
+/* Today's high and low on the graph slide: a little brighter than other detail. */
+.kiosk-today {
+  color: var(--kiosk-muted);
+}
+
 .forecast-list li {
   display: grid;
   grid-template-columns: 3.2em 1.6em 1fr auto;
   align-items: baseline;
   gap: .6em;
   padding: .35em 0;
-  border-bottom: 1px solid var(--kiosk-divider);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
   white-space: nowrap;
 }
 

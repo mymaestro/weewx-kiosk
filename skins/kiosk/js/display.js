@@ -31,7 +31,10 @@
     // values: {field: number|null}. A field that's present but null shows "--";
     // a field that's absent leaves the element as it is (a live packet that
     // doesn't carry it shouldn't wipe what the report put there).
+    var shown = {};  // the last value of each field, for get()
+
     function update(values) {
+        Object.keys(values).forEach(function (k) { shown[k] = values[k]; });
         var nodes = document.querySelectorAll('[data-field]');
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
@@ -247,6 +250,7 @@
 
     root.KioskDisplay = {
         update: update,
+        get: function (field) { return shown[field]; },
         setWind: setWind,
         setTemperatureSeries: setTemperatureSeries,
         setCurrentTemperature: setCurrentTemperature,

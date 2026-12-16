@@ -28,6 +28,9 @@
     var connected = false;
     var wasLive = false;
     var renderTimer = null;
+    // Highest and lowest live temperature since the last report, {v, t}.
+    // Tracked per message, since several messages can arrive between redraws.
+    var liveHigh = null, liveLow = null;
 
     function isLive() {
         return connected && !KL.isStale(latest, Date.now(), staleSeconds);
@@ -71,6 +74,17 @@
                 values[field] = latest[field];
             }
         });
+        // A live reading past today's high or low moves it now, rather than at
+        // the next report.
+        var hi = window.KioskDisplay.get('tempHigh'), lo = window.KioskDisplay.get('tempLow');
+        if (liveHigh && typeof hi === 'number' && liveHigh.v > hi) {
+            values.tempHigh = liveHigh.v;
+            values.tempHighTime = liveHigh.t;
+        }
+        if (liveLow && typeof lo === 'number' && liveLow.v < lo) {
+            values.tempLow = liveLow.v;
+            values.tempLowTime = liveLow.t;
+        }
         window.KioskDisplay.update(values);
         var w = wind.summary();
         if (w) {
@@ -90,6 +104,9 @@
     // fresher live values with the 5-minute report's.
     window.KioskLiveView = {
         reapply: function () {
+            // A new report already includes the readings so far, and starts a
+            // new day at midnight, so live extremes start over from here.
+            liveHigh = liveLow = null;
             if (isLive()) {
                 render();
             }
@@ -128,6 +145,15 @@
         var record = state.record();
         wind.add(record);
         latest = record;
+        var t = record.outTemp;
+        if (typeof t === 'number' && Number.isFinite(t) && !KL.isStale(record, Date.now(), staleSeconds)) {
+            if (!liveHigh || t > liveHigh.v) {
+                liveHigh = { v: t, t: record.dateTime };
+            }
+            if (!liveLow || t < liveLow.v) {
+                liveLow = { v: t, t: record.dateTime };
+            }
+        }
         scheduleRender();
     });
 

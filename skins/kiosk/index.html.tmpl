@@ -37,11 +37,12 @@
                 <div id="compass"></div>
             </section>
 
+            <!-- Each slide sets the card's color with data-bg; change them to taste. -->
             <section class="kiosk-slides">
                 <div id="weatherCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
                     <div class="carousel-indicators">
                         <button type="button" data-carousel-slide="temperature" data-bs-target="#weatherCarousel" data-bs-slide-to="0" class="active" aria-label="Temperature"></button>
-                        <button type="button" data-carousel-slide="history" data-bs-target="#weatherCarousel" data-bs-slide-to="1" aria-label="Last 24 hours"></button>
+                        <button type="button" data-carousel-slide="history" data-bs-target="#weatherCarousel" data-bs-slide-to="1" aria-label="Today and the last 24 hours"></button>
                         <button type="button" data-carousel-slide="rain" data-bs-target="#weatherCarousel" data-bs-slide-to="2" aria-label="Rain"></button>
                         <button type="button" data-carousel-slide="forecast" data-bs-target="#weatherCarousel" data-bs-slide-to="3" aria-label="Forecast"></button>
                         <button type="button" data-carousel-slide="greenhouse" data-bs-target="#weatherCarousel" data-bs-slide-to="4" aria-label="Greenhouse"></button>
@@ -49,7 +50,7 @@
                     <div class="carousel-inner">
 
                         <!-- 1. Temperature -->
-                        <div class="carousel-item active" data-carousel-slide="temperature">
+                        <div class="carousel-item active" data-carousel-slide="temperature" data-bg="#337">
                             <div class="kiosk-slide">
                                 <div class="kiosk-hero"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
                                 <div class="kiosk-caption">feels like <span data-field="appTemp" data-decimals="0" data-suffix="&deg;">--</span></div>
@@ -62,20 +63,26 @@
                             </div>
                         </div>
 
-                        <!-- 2. Last 24 hours -->
-                        <div class="carousel-item" data-carousel-slide="history">
+                        <!-- 2. Today and the last 24 hours -->
+                        <div class="carousel-item" data-carousel-slide="history" data-bg="#333">
                             <div class="kiosk-slide kiosk-slide-graph">
                                 <div class="kiosk-hero kiosk-hero-sm"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
                                 <div class="kiosk-caption">
                                     feels like <span data-field="appTemp" data-decimals="0" data-suffix="&deg;">--</span>
                                     &middot; <span data-field="outHumidity" data-decimals="0" data-suffix="%">--</span>
                                 </div>
+                                <div class="kiosk-detail kiosk-today">
+                                    high <span data-field="tempHigh" data-decimals="0" data-suffix="&deg;">--</span>
+                                    at <span data-field="tempHighTime" data-time>--</span>
+                                    &middot; low <span data-field="tempLow" data-decimals="0" data-suffix="&deg;">--</span>
+                                    at <span data-field="tempLowTime" data-time>--</span>
+                                </div>
                                 <div id="tempGraph"></div>
                             </div>
                         </div>
 
                         <!-- 3. Rain -->
-                        <div class="carousel-item" data-carousel-slide="rain">
+                        <div class="carousel-item" data-carousel-slide="rain" data-bg="#737">
                             <div class="kiosk-slide">
                                 <div class="kiosk-hero kiosk-hero-sm"><span data-field="dayRain" data-decimals="2">--</span>&Prime;</div>
                                 <div class="kiosk-caption">rain today</div>
@@ -92,7 +99,7 @@
                         </div>
 
                         <!-- 4. Forecast -->
-                        <div class="carousel-item" data-carousel-slide="forecast">
+                        <div class="carousel-item" data-carousel-slide="forecast" data-bg="#357">
                             <div class="kiosk-slide">
                                 <div class="kiosk-title">Forecast</div>
                                 <ul id="forecastList" class="forecast-list"></ul>
@@ -100,7 +107,7 @@
                         </div>
 
                         <!-- 5. Greenhouse: shown only when the station reports extraTemp1/extraHumid1 -->
-                        <div class="carousel-item" data-carousel-slide="greenhouse">
+                        <div class="carousel-item" data-carousel-slide="greenhouse" data-bg="#373">
                             <div class="kiosk-slide">
                                 <div class="kiosk-title">Greenhouse</div>
                                 <div class="kiosk-hero kiosk-hero-sm"><span data-field="extraTemp1" data-decimals="0">--</span>&deg;</div>

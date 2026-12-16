@@ -68,7 +68,21 @@ function setCarouselSlideVisible(key, visible) {
     }
 
     syncCarouselIndicators();
+    applySlideColor($("#weatherCarousel .carousel-inner > .carousel-item.active")[0]);
 }
+
+// The card takes the color of the slide that's showing (data-bg on each slide).
+function applySlideColor(slide) {
+    var color = slide && slide.getAttribute("data-bg");
+    var panels = document.querySelector(".kiosk-panels");
+    if (panels) {
+        panels.style.setProperty("--slide-bg", color || "");
+    }
+}
+
+$("#weatherCarousel").on("slide.bs.carousel", function (e) {
+    applySlideColor(e.relatedTarget); // start fading as the slide starts to move
+});
 
 function hasNumericValue(value) {
     return typeof value === "number" && Number.isFinite(value);
@@ -108,6 +122,7 @@ function getCurrentWeatherData() {
             console.log("getCurrentWeatherData at " + new Date());
             var c = result.current || {};
             var highs = result.highs || {};
+            var lows = result.lows || {};
 
             // The report's names, mapped to WeeWX's, which display.js and the
             // live MQTT readings use. Missing values arrive as null.
@@ -123,6 +138,10 @@ function getCurrentWeatherData() {
                 dayRain: c.daily_rain,
                 monthRain: c.monthly_rain,
                 yearRain: c.total_rain,
+                tempHigh: highs.temperature,
+                tempHighTime: highs.temperature_time,
+                tempLow: lows.temperature,
+                tempLowTime: lows.temperature_time,
                 rainRateHigh: highs.rain_rate,
                 rainRateHighTime: highs.rain_rate_time,
                 extraTemp1: c.temperature2,
