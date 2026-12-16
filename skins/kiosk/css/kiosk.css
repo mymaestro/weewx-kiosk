@@ -11,7 +11,7 @@
   --kiosk-muted: rgba(255, 255, 255, .64);
   --kiosk-faint: rgba(255, 255, 255, .45);
   --kiosk-accent: #5ccaa3;        /* wind arrow */
-  --kiosk-accent-dim: #2f6e5a;    /* wind trail */
+  --compass-arc: rgba(92, 202, 163, .42);  /* recent wind directions */
   --compass-text: #ffd98a;        /* wind speed, inside the compass (amber) */
   --compass-sub: rgba(255, 217, 138, .72);  /* mph, direction, gust */
   --kiosk-line: rgba(190, 215, 240, .85);   /* temperature graph line */
@@ -147,14 +147,37 @@ body.kiosk > main {
   text-anchor: middle;
 }
 
-.compass-trail {
-  stroke: var(--kiosk-accent-dim);
-  stroke-width: 4;
+/* The range of directions in the last few minutes, along the ring. */
+.compass-arc {
+  fill: none;
+  stroke: var(--compass-arc);
+  stroke-width: 9;
   stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  transition: transform .8s ease-in-out, stroke-dasharray .8s ease-in-out, opacity .4s;
 }
 
-.compass-arrow {
+/* The current direction: a pip on the ring and a small arrow pointing in. */
+.compass-pointer {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  transition: transform .6s ease-in-out, opacity .4s;
+}
+
+.compass-pip {
   fill: var(--kiosk-accent);
+}
+
+.compass-off {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-arc,
+  .compass-pointer {
+    transition: none;
+  }
 }
 
 .compass-speed {

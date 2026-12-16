@@ -68,7 +68,9 @@ Pass criteria:
 
 1. Verify key fields render from `weather.json`:
    - temperature, feels-like, humidity, barometer, dew point
-   - the wind compass: speed, direction arrow, gust; "Calm" when the wind is under 0.5 mph
+   - the wind compass: speed, direction pip, gust; "Calm" when the wind is under 0.5 mph.
+     With live MQTT, an arc along the ring spans the last few minutes' directions,
+     and the pip and arc turn smoothly, the short way round
 2. Confirm timestamps update and current time display ticks every minute.
 
 Pass criteria:

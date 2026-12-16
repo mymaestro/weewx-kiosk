@@ -1,8 +1,14 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * Wind direction: a pip on the ring with a small arrow pointing in replaces
+    the triangle. With live MQTT, an arc along the ring spans the directions
+    of the last few minutes (narrow when steady, wide when shifting) in place
+    of the separate trail marks. Both turn smoothly the short way round
+    (none with prefers-reduced-motion). The dial is built once and only the
+    moving parts update.
   * Wind compass: the speed and its line (mph, direction, gust) are pale
-    amber, to set them apart from the slides and the green arrow; the
+    amber, to set them apart from the slides and the green pointer; the
     direction is picked out in bold. A faint face, minor ticks every 30°,
     and E, S, W around the ring. Colors are --compass-text and
     --compass-sub in css/kiosk.css.

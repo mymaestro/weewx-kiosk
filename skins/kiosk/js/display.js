@@ -91,50 +91,114 @@
         return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
     }
 
-    // wind: {calm, speed, dir, gust, trail: [deg, ...]} in mph and degrees.
-    // dir is where the wind comes from; the arrow sits on that side of the dial
-    // and points inward, the way the wind blows.
-    function setWind(wind) {
-        var host = document.getElementById('compass');
-        if (!host) {
-            return;
-        }
-        var s = host.querySelector('svg');
-        if (!s) {
-            s = svg('svg', { viewBox: '0 0 200 200', class: 'compass-svg', role: 'img' }, host);
-        }
-        while (s.firstChild) {
-            s.removeChild(s.firstChild);
-        }
-        wind = wind || {};
-        var hasWind = isNum(wind.speed);
+    function norm(deg) {
+        return ((deg % 360) + 360) % 360;
+    }
 
-        svg('circle', { cx: 100, cy: 100, r: 88, class: 'compass-face' }, s);
-        svg('circle', { cx: 100, cy: 100, r: 88, class: 'compass-ring' }, s);
+    // The smallest arc that covers every direction given: {start, span} in
+    // degrees, clockwise from start. One direction (or several the same) gives
+    // span 0. null when there are none.
+    function directionRange(dirs) {
+        var a = (dirs || []).filter(isNum).map(norm).sort(function (x, y) { return x - y; });
+        if (!a.length) {
+            return null;
+        }
+        // The arc is everything except the biggest gap between neighbours.
+        var gap = -1, start = a[0];
+        for (var i = 0; i < a.length; i++) {
+            var next = i + 1 < a.length ? a[i + 1] : a[0] + 360;
+            if (next - a[i] > gap) {
+                gap = next - a[i];
+                start = norm(next);
+            }
+        }
+        return { start: start, span: 360 - gap };
+    }
+
+    // The angle to rotate to so the turn takes the short way round (350 -> 10
+    // turns 20 degrees, not 340). Angles keep growing past 360; that's fine.
+    function turnTo(from, to) {
+        if (!isNum(from)) {
+            return to;
+        }
+        return from + (((to - from) % 360) + 540) % 360 - 180;
+    }
+
+    var RING_R = 88;
+    var RING_C = 2 * Math.PI * RING_R;
+    var ARC_MIN = 12;   // degrees: the narrowest arc drawn, so steady wind still shows one
+
+    // The dial is built once; after that only the pointer and arc turn (CSS
+    // transitions do the smooth part) and the text changes.
+    function buildCompass(host) {
+        var s = svg('svg', { viewBox: '0 0 200 200', class: 'compass-svg', role: 'img' }, host);
+        svg('circle', { cx: 100, cy: 100, r: RING_R, class: 'compass-face' }, s);
+        svg('circle', { cx: 100, cy: 100, r: RING_R, class: 'compass-ring' }, s);
         for (var d = 0; d < 360; d += 30) {
             var major = d % 90 === 0;
-            var a = polar(d, 88), b = polar(d, major ? 78 : 83);
+            var a = polar(d, RING_R), b = polar(d, major ? 78 : 83);
             svg('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: major ? 'compass-tick' : 'compass-tick-minor' }, s);
         }
         [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (p) {
             var at = polar(p[1], 68);
             svg('text', { x: at[0], y: at[1] + 4, class: p[0] === 'N' ? 'compass-north' : 'compass-point' }, s).textContent = p[0];
         });
+        // Arc: a dash on a circle over the ring. A circle's dash starts at
+        // 3 o'clock, so it's turned by (start - 90).
+        var arc = svg('circle', { cx: 100, cy: 100, r: RING_R, class: 'compass-arc compass-off' }, s);
+        // Pointer: a pip on the ring with a small arrow pointing in, drawn at
+        // north and turned to the wind's direction.
+        var pointer = svg('g', { class: 'compass-pointer compass-off' }, s);
+        svg('circle', { cx: 100, cy: 100 - RING_R, r: 8, class: 'compass-pip' }, pointer);
+        svg('polygon', { points: '100,36 106,22 94,22', class: 'compass-pip' }, pointer);
+        var speed = svg('text', { x: 100, y: 112, class: 'compass-speed' }, s);
+        var sub = svg('text', { x: 100, y: 134, class: 'compass-sub' }, s);
+        return { svg: s, arc: arc, pointer: pointer, speed: speed, sub: sub, pointerAt: null, arcAt: null };
+    }
 
-        if (hasWind && !wind.calm && isNum(wind.dir)) {
-            // Trail: short marks just outside the ring where the wind came from
-            // in the last few minutes, faint, so variability shows at a glance.
-            (wind.trail || []).forEach(function (d) {
-                var a = polar(d, 92), b = polar(d, 99);
-                svg('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'compass-trail' }, s);
-            });
-            // Arrow: on the ring at the wind's direction, pointing in.
-            var tip = polar(wind.dir, 58), l = polar(wind.dir - 9, 82), r = polar(wind.dir + 9, 82);
-            svg('polygon', { points: [tip, l, r].map(function (p) { return p.join(','); }).join(' '), class: 'compass-arrow' }, s);
+    var dial = null;
+
+    // wind: {calm, speed, dir, gust, trail: [deg, ...]} in mph and degrees.
+    // dir is where the wind comes from; the pip sits on that side of the dial
+    // and its arrow points inward, the way the wind blows. The arc spans the
+    // directions in trail (the last few minutes, from live MQTT).
+    function setWind(wind) {
+        var host = document.getElementById('compass');
+        if (!host) {
+            return;
+        }
+        if (!dial || dial.svg.parentNode !== host) {
+            while (host.firstChild) {
+                host.removeChild(host.firstChild);
+            }
+            dial = buildCompass(host);
+        }
+        wind = wind || {};
+        var hasWind = isNum(wind.speed);
+        var showDir = hasWind && !wind.calm && isNum(wind.dir);
+
+        dial.pointer.classList.toggle('compass-off', !showDir);
+        if (showDir) {
+            dial.pointerAt = turnTo(dial.pointerAt, norm(wind.dir));
+            dial.pointer.style.transform = 'rotate(' + dial.pointerAt + 'deg)';
+        }
+
+        var range = showDir ? directionRange((wind.trail || []).concat([wind.dir])) : null;
+        var showArc = !!range && (wind.trail || []).length > 0;
+        dial.arc.classList.toggle('compass-off', !showArc);
+        if (showArc) {
+            var span = Math.max(range.span, ARC_MIN);
+            var start = range.start - (span - range.span) / 2;
+            dial.arcAt = turnTo(dial.arcAt, norm(start));
+            dial.arc.style.transform = 'rotate(' + (dial.arcAt - 90) + 'deg)';
+            dial.arc.style.strokeDasharray = (span / 360 * RING_C).toFixed(1) + ' ' + RING_C.toFixed(1);
+            dial.arc.setAttribute('data-span', String(Math.round(range.span)));
         }
 
         var big = !hasWind ? '--' : (wind.calm ? 'Calm' : String(Math.round(wind.speed)));
-        svg('text', { x: 100, y: wind.calm ? 108 : 112, class: 'compass-speed' + (wind.calm ? ' compass-calm' : '') }, s).textContent = big;
+        dial.speed.textContent = big;
+        dial.speed.setAttribute('y', wind.calm ? 108 : 112);
+        dial.speed.classList.toggle('compass-calm', !!wind.calm);
 
         // "mph · SSE · gust 13", with the direction picked out.
         var parts = [];
@@ -148,7 +212,10 @@
         if (isNum(wind.gust) && wind.gust >= 0.5) {
             parts.push(['gust ' + Math.round(wind.gust)]);
         }
-        var sub = svg('text', { x: 100, y: 134, class: 'compass-sub' }, s);
+        var sub = dial.sub;
+        while (sub.firstChild) {
+            sub.removeChild(sub.firstChild);
+        }
         parts.forEach(function (p, i) {
             if (i) {
                 sub.appendChild(document.createTextNode(' · '));
@@ -156,7 +223,7 @@
             svg('tspan', p[1] ? { class: p[1] } : {}, sub).textContent = p[0];
         });
 
-        s.setAttribute('aria-label', wind.calm ? 'Wind calm' :
+        dial.svg.setAttribute('aria-label', wind.calm ? 'Wind calm' :
             hasWind ? 'Wind ' + Math.round(wind.speed) + ' mph from ' + (compassPoint(wind.dir) || 'unknown') : 'Wind unknown');
     }
 
@@ -287,6 +354,8 @@
         setWind: setWind,
         setTemperatureSeries: setTemperatureSeries,
         setCurrentTemperature: setCurrentTemperature,
-        compassPoint: compassPoint
+        compassPoint: compassPoint,
+        directionRange: directionRange,
+        turnTo: turnTo
     };
-}(window));
+}(typeof window !== 'undefined' ? window : globalThis));
