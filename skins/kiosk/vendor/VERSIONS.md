@@ -11,6 +11,7 @@ the skin was already using; nothing is upgraded in this phase.
 | Chart.js | 2.9.4 | `chartjs-2.9.4/Chart.min.js` | https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js | MIT |
 | chartjs-plugin-colorschemes | 0.4.0 | `chartjs-plugin-colorschemes-0.4.0/chartjs-plugin-colorschemes.min.js` | https://cdn.jsdelivr.net/npm/chartjs-plugin-colorschemes@0.4.0/dist/chartjs-plugin-colorschemes.min.js | MIT |
 | chartjs-plugin-labels | 1.1.0 | `chartjs-plugin-labels-1.1.0/chartjs-plugin-labels.js` | https://cdn.jsdelivr.net/gh/emn178/chartjs-plugin-labels@v1.1.0/src/chartjs-plugin-labels.js | MIT |
+| MQTT.js | 5.18.0 | `mqtt-5.18.0/mqtt.min.js` | https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js (npm package `mqtt`, `dist/`) | MIT (`mqtt-5.18.0/LICENSE.md`) |
 
 ## Notes on the two previously unpinned plugins
 
@@ -29,3 +30,10 @@ The old `index.html.tmpl` loaded these two plugins without a version:
   resolved to.
 
 To refresh a file, re-download from the Source URL above at the pinned version.
+
+## MQTT.js
+
+Added for optional live readings over MQTT (see `js/mqtt-live.js` and the
+`mqtt_*` options in `skin.conf`). Only loaded when `mqtt_url` is set. The browser
+build connects over WebSockets (`ws://` or `wss://`), so the broker needs a
+WebSockets listener.

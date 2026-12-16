@@ -206,6 +206,25 @@ test('wind tracker: gust is the highest speed or gust in the last 10 minutes', (
     assert.deepEqual(w.trail, [200, 220, 230]);
 });
 
+test('wind tracker: messages for the same packet update its sample', () => {
+    // With one topic per field, dateTime arrives first and the wind fields after.
+    const state = new KioskLive.LiveState({ format: 'individual', topic: 'weather' });
+    const wind = new KioskLive.WindTracker();
+    const send = (topic, payload) => { state.update(topic, payload); wind.add(state.record()); };
+    send('weather/usUnits', 'US');
+    send('weather/dateTime', '100');
+    send('weather/windSpeed', '3');
+    send('weather/windDir', '90');
+    send('weather/dateTime', '102');   // next packet: speed still 3 from the last one...
+    send('weather/windSpeed', '12');   // ...until its own arrives
+    send('weather/windDir', '180');
+    const w = wind.summary();
+    assert.equal(w.speed, 12);
+    assert.equal(w.dir, 180);
+    assert.deepEqual(w.trail, [90, 180]);
+    assert.equal(w.gust, 12);
+});
+
 test('stale: judged by the record\'s own time, since retained messages replay', () => {
     const now = 1796701124 * 1000;
     assert.equal(KioskLive.isStale({ dateTime: 1796701124 }, now, 120), false);

@@ -1,6 +1,14 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * Optional live readings over MQTT (js/live.js, js/mqtt-live.js, vendored
+    MQTT.js 5.18.0). With mqtt_url set in [Extras], current conditions update
+    with every packet from weewx-mqtt/publish, matthewwall/weewx-mqtt (json)
+    or felddy/weewx-home-assistant (individual topics); the page falls back to
+    the JSON files when MQTT is down or stale, with a live/5-min badge in the
+    navbar. Off by default. Tests: node --test dev/tests/*.test.js
+  * js/charts.js and the new scripts are now copy_always, so an upgraded skin
+    takes effect without clearing public_html.
   * Forecast support is now automatic and optional: the new search list
     extension user.kiosk_forecast.KioskForecast (bin/user/kiosk_forecast.py)
     passes through user.forecast.ForecastVariables when the forecast extension

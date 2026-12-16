@@ -1,5 +1,6 @@
 #errorCatcher Echo
 #encoding UTF-8
+#import json
 #set $weather_data_url = 'data/weather.json'
 #set $curves_data_url = 'data/curves.json'
 #set $forecast_data_url = 'data/forecast.json'
@@ -12,11 +13,26 @@
 #if $varExists('Extras.forecast_data_url')
 #set $forecast_data_url = $Extras.forecast_data_url
 #end if
+## Optional live readings over MQTT. No mqtt_url means no MQTT: the page
+## polls the JSON files, as it always has.
+#set $mqtt = {}
+#if $varExists('Extras.mqtt_url') and str($Extras.mqtt_url).strip()
+#set $mqtt = {'url': str($Extras.mqtt_url).strip(), 'topic': 'weather/loop', 'format': 'json', 'username': '', 'password': '', 'unitSystem': '', 'staleSeconds': 120}
+#for $key, $option in [('topic', 'mqtt_topic'), ('format', 'mqtt_format'), ('username', 'mqtt_username'), ('password', 'mqtt_password'), ('unitSystem', 'mqtt_unit_system')]
+#if $varExists('Extras.' + $option)
+#set $mqtt[$key] = str($Extras[$option])
+#end if
+#end for
+#if $varExists('Extras.mqtt_stale_seconds')
+#set $mqtt['staleSeconds'] = int($Extras.mqtt_stale_seconds)
+#end if
+#end if
 
 const appConfig = {
     weatherDataUrl: "$weather_data_url",
     curvesJsonUrl: "$curves_data_url",
-    forecastJsonUrl: "$forecast_data_url"
+    forecastJsonUrl: "$forecast_data_url",
+    mqtt: $json.dumps($mqtt if $mqtt else None)
 };
 
 window.appConfig = appConfig;

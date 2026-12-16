@@ -269,8 +269,13 @@
             return;
         }
         var last = this.samples[this.samples.length - 1];
-        if (last && t <= last.t) {
-            return; // replayed or out of order (a retained message, say)
+        if (last && t < last.t) {
+            return; // out of order (a replayed retained message, say)
+        }
+        if (last && t === last.t) {
+            // Same packet again. With one topic per field, a packet arrives as
+            // many messages after its dateTime, so keep the latest values.
+            this.samples.pop();
         }
         var speed = record.windSpeed;
         var calm = !(typeof speed === 'number' && speed >= CALM_MPH);

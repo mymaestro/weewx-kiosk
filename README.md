@@ -143,6 +143,36 @@ If you followed older instructions and added
 in `weewx.conf`, remove it: it overrides the skin's setting, and it makes the
 whole kiosk report fail if the forecast extension is ever uninstalled.
 
+## Optional live readings over MQTT
+
+By default the page polls the JSON files WeeWX writes every archive interval
+(usually 5 minutes). If your station already publishes to an MQTT broker, the
+page can also subscribe over WebSockets and update the current conditions
+(temperature, feels like, humidity, dew point, barometer, wind, gust, rain rate)
+with every packet. Highs, lows, the 24-hour chart and the forecast still come
+from the JSON files.
+
+Set `mqtt_url` and friends in `[Extras]`, in `skin.conf` or under the kiosk
+report in `weewx.conf`. The options are documented in `skin.conf`. The broker
+needs a WebSockets listener, and the username and password are visible to anyone
+who can load the page, so give the kiosk a user that can only read the weather
+topics.
+
+Tested with:
+
+| Publisher | `mqtt_format` | `mqtt_topic` |
+|---|---|---|
+| [weewx-mqtt/publish](https://github.com/weewx-mqtt/publish) | `json` | the loop topic, e.g. `weather/loop` |
+| [matthewwall/weewx-mqtt](https://github.com/matthewwall/weewx-mqtt) | `json` | `weather/loop` |
+| [felddy/weewx-home-assistant](https://github.com/felddy/weewx-home-assistant) | `individual` | the state prefix, e.g. `weather` |
+
+Unit labels on field names (`outTemp_F`) and any WeeWX unit system are handled;
+the page shows US units. Wind under 0.5 mph shows as calm, the gust is the
+highest in the last 10 minutes, and data older than `mqtt_stale_seconds`
+(default 120) is ignored. A badge next to the update time shows **live** or
+**5-min**, and the page goes back to the JSON values whenever MQTT is down or
+stale.
+
 ## Notes
 - Forecast output is optional; see [Optional forecast extension](#optional-forecast-extension).
 

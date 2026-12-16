@@ -43,7 +43,8 @@
     <header>
         <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#">Live weather <strong><span id="currentTemperature3">--</span>&deg;F</strong> at <span id="lastUpdate">00:00:00</span></a>
+                <a class="navbar-brand" href="#">Live weather <strong><span id="currentTemperature3">--</span>&deg;F</strong> at <span id="lastUpdate">00:00:00</span>
+                    <span id="liveStatus" class="badge rounded-pill align-middle ms-2 d-none"></span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
                     aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -278,6 +279,11 @@
     <script src="vendor/chartjs-plugin-colorschemes-0.4.0/chartjs-plugin-colorschemes.min.js"></script>
     <script src="vendor/chartjs-plugin-labels-1.1.0/chartjs-plugin-labels.js"></script>
     <script src="js/charts.js"></script>
+#if $varExists('Extras.mqtt_url') and str($Extras.mqtt_url).strip()
+    <script src="vendor/mqtt-5.18.0/mqtt.min.js"></script>
+    <script src="js/mqtt-live.js"></script>
+    <script src="js/live.js"></script>
+#end if
     <script>
     // Utility to show warning messages in #warning-header
     function showWarning(message) {

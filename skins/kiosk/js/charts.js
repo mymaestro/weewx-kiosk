@@ -199,6 +199,12 @@ function getCurrentWeatherData() {
                 $('#lastUpdate').text(aDate.toLocaleString());
                 $('#currentTemperature').text(fmtNum(currentTemperature, 1));
                 console.log("Last update: " + aDate.toLocaleString());
+
+                // With live MQTT readings on (js/live.js), put the newer live
+                // values back over the 5-minute report's.
+                if (window.KioskLiveView) {
+                    window.KioskLiveView.reapply();
+                }
             },
         error:(e) => {
             console.error("Error fetching current weather data: ", e);
