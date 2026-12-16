@@ -1,6 +1,11 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * Wind compass: the speed and its line (mph, direction, gust) are pale
+    amber, to set them apart from the slides and the green arrow; the
+    direction is picked out in bold. A faint face, minor ticks every 30°,
+    and E, S, W around the ring. Colors are --compass-text and
+    --compass-sub in css/kiosk.css.
   * The first two slides now match: both show the big current temperature
     over a faint graph of the last 24 hours, with no numbers on the graph.
     Slide 1 adds feels-like, dew point, humidity and barometer; slide 2

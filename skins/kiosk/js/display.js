@@ -109,13 +109,17 @@
         wind = wind || {};
         var hasWind = isNum(wind.speed);
 
+        svg('circle', { cx: 100, cy: 100, r: 88, class: 'compass-face' }, s);
         svg('circle', { cx: 100, cy: 100, r: 88, class: 'compass-ring' }, s);
-        [0, 90, 180, 270].forEach(function (d) {
-            var a = polar(d, 88), b = polar(d, 78);
-            svg('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'compass-tick' }, s);
+        for (var d = 0; d < 360; d += 30) {
+            var major = d % 90 === 0;
+            var a = polar(d, 88), b = polar(d, major ? 78 : 83);
+            svg('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: major ? 'compass-tick' : 'compass-tick-minor' }, s);
+        }
+        [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (p) {
+            var at = polar(p[1], 68);
+            svg('text', { x: at[0], y: at[1] + 4, class: p[0] === 'N' ? 'compass-north' : 'compass-point' }, s).textContent = p[0];
         });
-        var n = polar(0, 66);
-        svg('text', { x: n[0], y: n[1] + 4, class: 'compass-north' }, s).textContent = 'N';
 
         if (hasWind && !wind.calm && isNum(wind.dir)) {
             // Trail: short marks just outside the ring where the wind came from
@@ -132,18 +136,25 @@
         var big = !hasWind ? '--' : (wind.calm ? 'Calm' : String(Math.round(wind.speed)));
         svg('text', { x: 100, y: wind.calm ? 108 : 112, class: 'compass-speed' + (wind.calm ? ' compass-calm' : '') }, s).textContent = big;
 
+        // "mph · SSE · gust 13", with the direction picked out.
         var parts = [];
         if (hasWind && !wind.calm) {
-            parts.push('mph');
+            parts.push(['mph']);
             var point = compassPoint(wind.dir);
             if (point) {
-                parts.push(point);
+                parts.push([point, 'compass-dir']);
             }
         }
         if (isNum(wind.gust) && wind.gust >= 0.5) {
-            parts.push('gust ' + Math.round(wind.gust));
+            parts.push(['gust ' + Math.round(wind.gust)]);
         }
-        svg('text', { x: 100, y: 134, class: 'compass-sub' }, s).textContent = parts.join(' · ');
+        var sub = svg('text', { x: 100, y: 134, class: 'compass-sub' }, s);
+        parts.forEach(function (p, i) {
+            if (i) {
+                sub.appendChild(document.createTextNode(' · '));
+            }
+            svg('tspan', p[1] ? { class: p[1] } : {}, sub).textContent = p[0];
+        });
 
         s.setAttribute('aria-label', wind.calm ? 'Wind calm' :
             hasWind ? 'Wind ' + Math.round(wind.speed) + ' mph from ' + (compassPoint(wind.dir) || 'unknown') : 'Wind unknown');
