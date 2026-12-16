@@ -78,3 +78,25 @@ Expected behavior:
 
 `skins/kiosk/data/*.json` is git-ignored (it's generated output), so copying
 fixtures there won't show up as repo changes.
+
+## Tests
+
+`skins/kiosk/js/mqtt-live.js` (live readings over MQTT) has no DOM or network
+code, so it is tested with Node's built-in test runner (Node 18 or newer, no
+packages to install). From the repo root:
+
+```bash
+node --test dev/tests/*.test.js
+```
+
+The fixtures in `dev/fixtures/mqtt/` are real `mosquitto_sub` captures of the
+publishers the kiosk supports:
+
+| File | Publisher | Shape |
+|---|---|---|
+| `felddy-individual.txt` | felddy/weewx-home-assistant | one topic per field (`weather/outTemp`), retained batch first |
+| `publish-json-labeled.txt` | weewx-mqtt/publish | JSON on `weather/loop`, unit labels on names (`outTemp_F`) |
+| `publish-json-plain.txt` | weewx-mqtt/publish | JSON on `weather/loop`, plain names, plus `weather/status` and `weather/archive` |
+
+Each line is `[retain ]topic payload`, as written by
+`mosquitto_sub -v` (with `-F '%r %t %p'` for the retain flag).
