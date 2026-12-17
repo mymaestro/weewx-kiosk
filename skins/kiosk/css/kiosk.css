@@ -3,6 +3,25 @@
    readable from across the room. */
 
 :root {
+  /* Slide palette: one color per kind of information. Each slide names its
+     color with data-bg (data-bg="forecast"); the card fades to it. */
+  --slide-current: #333;          /* current conditions: charcoal */
+  --slide-forecast: #337;         /* forecast: indigo */
+  --slide-precipitation: #737;    /* rain: plum */
+  --slide-atmosphere: #357;       /* pressure, humidity and the like: blue-gray */
+  --slide-greenhouse: #373;       /* greenhouse: forest green */
+
+  /* Type sizes, all relative to the big reading on each slide:
+       hero        the main reading (temperature)          100%
+       secondary   feels like, today's high and low         36%
+       support     dew point, humidity, pressure, times     25%
+       label       slide titles, graph legend               21%
+     Change --type-hero to scale everything together. Slides with a wider
+     reading (rain, greenhouse) and the forecast use --type-hero-sm; their
+     other sizes follow it. */
+  --type-hero: min(30vh, 17vw);
+  --type-hero-sm: min(20vh, 12vw);
+
   --kiosk-bg: #161616;
   --kiosk-panel: #1f1f1f;
   --kiosk-divider: #333;
@@ -136,7 +155,7 @@ body.kiosk > main {
 
 .compass-point {
   fill: rgba(255, 255, 255, .3);
-  font-size: 11px;
+  font-size: 11.5px;
   text-anchor: middle;
 }
 
@@ -180,21 +199,29 @@ body.kiosk > main {
   }
 }
 
+/* Inside the dial (a 200-unit drawing), the same proportions as the slides:
+   speed 52 (100%), "mph · NW" 17 (33%), gust 13.5 (26%), N E S W 11.5-13. */
 .compass-speed {
   fill: var(--compass-text);
-  font-size: 46px;
+  font-size: 52px;
   text-anchor: middle;
   font-variant-numeric: tabular-nums;
 }
 
 .compass-speed.compass-calm {
-  font-size: 34px;
+  font-size: 38px;
   fill: var(--compass-sub);
 }
 
 .compass-sub {
   fill: var(--compass-sub);
-  font-size: 11.5px;
+  font-size: 17px;
+  text-anchor: middle;
+}
+
+.compass-gust {
+  fill: var(--compass-sub);
+  font-size: 13.5px;
   text-anchor: middle;
 }
 
@@ -213,43 +240,88 @@ body.kiosk > main {
 }
 
 .kiosk-slide {
+  --type-secondary: calc(var(--type-hero) * .36);
+  --type-support: calc(var(--type-hero) * .25);
+  --type-label: calc(var(--type-hero) * .21);
   position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 4vh 4vw 7vh;
+  padding: 3vh 4vw 7vh;
 }
 
 .kiosk-hero {
-  font-size: min(30vh, 17vw);
-  line-height: .95;
+  font-size: var(--type-hero);
+  line-height: .84;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.kiosk-hero-sm {
-  font-size: min(20vh, 12vw);
+.kiosk-slide-sm {
+  --type-hero: var(--type-hero-sm);
+}
+
+/* Caption and detail lines are made of items (one span each) that wrap
+   onto another line as a unit when the line is too long.
+   Text straight inside the line, outside a span, is an item of its own. */
+.kiosk-caption,
+.kiosk-detail {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .9em;
+  line-height: 1.2;
+}
+
+/* An item moves to a new line whole; only an item too long for a line of
+   its own breaks, at its spaces. */
+.kiosk-caption > *,
+.kiosk-detail > * {
+  min-width: 0;
 }
 
 .kiosk-caption {
   color: var(--kiosk-muted);
-  font-size: min(5vh, 3.2vw);
-  margin-top: 1.5vh;
-  white-space: nowrap;
+  font-size: var(--type-secondary);
+  margin-top: .3em;
 }
 
 .kiosk-detail {
-  color: var(--kiosk-faint);
-  font-size: min(3.2vh, 2vw);
-  margin-top: 2vh;
+  color: var(--kiosk-muted);
+  font-size: var(--type-support);
+  margin-top: .4em;
+}
+
+.kiosk-detail + .kiosk-detail {
+  margin-top: .15em;
+}
+
+/* Today's high and low, each with its time: two rows, values and times
+   lined up in columns. */
+.kiosk-today {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: baseline;
+  column-gap: calc(var(--type-secondary) * .4);
+  margin-top: 1.2vh;
+  color: var(--kiosk-muted);
+  line-height: 1.2;
   white-space: nowrap;
+}
+
+.kiosk-today-value {
+  font-size: var(--type-secondary);
+}
+
+.kiosk-today-time {
+  font-size: var(--type-support);
 }
 
 .kiosk-title {
   color: var(--kiosk-muted);
-  font-size: min(3.6vh, 2.2vw);
+  font-size: var(--type-label);
   text-transform: uppercase;
   letter-spacing: .12em;
   margin-bottom: 1vh;
@@ -317,7 +389,7 @@ body.kiosk > main {
   position: absolute;
   left: 2.5%;
   bottom: 4%;
-  font-size: min(2.6vh, 1.6vw);
+  font-size: var(--type-label);
   white-space: nowrap;
 }
 

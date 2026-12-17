@@ -1,6 +1,15 @@
 kiosk changelog
 
 Unreleased (branch: next)
+  * Text sizes are proportions of each slide's big reading: secondary
+    readings 36%, supporting details 25%, labels 21% (CSS variables at the
+    top of kiosk.css). Secondary and supporting text is about twice as big
+    as before. Detail lines wrap a whole item at a time. Today's high and
+    low each show their time beside them.
+  * Slide colors are a named palette (--slide-current, --slide-forecast,
+    --slide-precipitation, --slide-atmosphere, --slide-greenhouse); slides
+    name their color with data-bg="forecast". A plain CSS color still works.
+  * Compass: larger speed and "mph · NW"; the gust is on its own line.
   * Wind direction: a pip on the ring with a small arrow pointing in replaces
     the triangle. With live MQTT, an arc along the ring spans the directions
     of the last few minutes (narrow when steady, wide when shifting) in place

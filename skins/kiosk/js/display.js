@@ -151,9 +151,10 @@
         var pointer = svg('g', { class: 'compass-pointer compass-off' }, s);
         svg('circle', { cx: 100, cy: 100 - RING_R, r: 8, class: 'compass-pip' }, pointer);
         svg('polygon', { points: '100,36 106,22 94,22', class: 'compass-pip' }, pointer);
-        var speed = svg('text', { x: 100, y: 112, class: 'compass-speed' }, s);
-        var sub = svg('text', { x: 100, y: 134, class: 'compass-sub' }, s);
-        return { svg: s, arc: arc, pointer: pointer, speed: speed, sub: sub, pointerAt: null, arcAt: null };
+        var speed = svg('text', { x: 100, y: 104, class: 'compass-speed' }, s);
+        var sub = svg('text', { x: 100, y: 129, class: 'compass-sub' }, s);
+        var gust = svg('text', { x: 100, y: 149, class: 'compass-gust' }, s);
+        return { svg: s, arc: arc, pointer: pointer, speed: speed, sub: sub, gust: gust, pointerAt: null, arcAt: null };
     }
 
     var dial = null;
@@ -197,10 +198,10 @@
 
         var big = !hasWind ? '--' : (wind.calm ? 'Calm' : String(Math.round(wind.speed)));
         dial.speed.textContent = big;
-        dial.speed.setAttribute('y', wind.calm ? 108 : 112);
+        dial.speed.setAttribute('y', wind.calm ? 110 : 104);
         dial.speed.classList.toggle('compass-calm', !!wind.calm);
 
-        // "mph · SSE · gust 13", with the direction picked out.
+        // "mph · SSE", with the direction picked out, and "gust 13" below.
         var parts = [];
         if (hasWind && !wind.calm) {
             parts.push(['mph']);
@@ -209,9 +210,7 @@
                 parts.push([point, 'compass-dir']);
             }
         }
-        if (isNum(wind.gust) && wind.gust >= 0.5) {
-            parts.push(['gust ' + Math.round(wind.gust)]);
-        }
+        dial.gust.textContent = isNum(wind.gust) && wind.gust >= 0.5 ? 'gust ' + Math.round(wind.gust) : '';
         var sub = dial.sub;
         while (sub.firstChild) {
             sub.removeChild(sub.firstChild);

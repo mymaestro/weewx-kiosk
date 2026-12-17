@@ -71,12 +71,22 @@ function setCarouselSlideVisible(key, visible) {
     applySlideColor($("#weatherCarousel .carousel-inner > .carousel-item.active")[0]);
 }
 
-// The card takes the color of the slide that's showing (data-bg on each slide).
+// The card takes the color of the slide that's showing. data-bg on each slide
+// is a palette name from css/kiosk.css (data-bg="forecast" uses
+// --slide-forecast) or, failing that, any CSS color (data-bg="#2a3d5c").
+function slideColor(name) {
+    if (!name) {
+        return "";
+    }
+    var fromPalette = /^[a-z][a-z0-9-]*$/.test(name) &&
+        getComputedStyle(document.documentElement).getPropertyValue("--slide-" + name).trim();
+    return fromPalette ? "var(--slide-" + name + ")" : name;
+}
+
 function applySlideColor(slide) {
-    var color = slide && slide.getAttribute("data-bg");
     var panels = document.querySelector(".kiosk-panels");
     if (panels) {
-        panels.style.setProperty("--slide-bg", color || "");
+        panels.style.setProperty("--slide-bg", slideColor(slide && slide.getAttribute("data-bg")));
     }
 }
 

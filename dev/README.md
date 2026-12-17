@@ -28,6 +28,7 @@ is absent — as it is in a fresh checkout — `js/charts.js` falls back to the 
 | `forecast.unavailable.json` | Forecast extension not installed (`{"available": false}`) |
 | `weather.cold.json` + `curves.cold.json` | A cold, windy day: the graph shows a wind chill line |
 | `weather.hot.json` + `curves.hot.json` | A hot, humid day: the graph shows a heat index line |
+| `weather.rain.json` | Raining hard, with long values: the rain banner and the fullest rain slide. The tightest layout, so check it at small sizes |
 
 ## Serve it
 

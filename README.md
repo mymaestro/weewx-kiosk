@@ -61,6 +61,33 @@ the kiosk works with flaky or no internet. See
 [`skins/kiosk/vendor/VERSIONS.md`](skins/kiosk/vendor/VERSIONS.md) for versions,
 sources, and licenses.
 
+## Colors and text sizes
+
+Both live at the top of `skins/kiosk/css/kiosk.css`.
+
+**Slide colors** are a small palette, one color per kind of information:
+
+| Variable | Color | Used for |
+|---|---|---|
+| `--slide-current` | charcoal `#333` | current conditions (slides 1 and 2) |
+| `--slide-forecast` | indigo `#337` | forecast |
+| `--slide-precipitation` | plum `#737` | rain |
+| `--slide-atmosphere` | blue-gray `#357` | pressure, humidity and the like (spare for now) |
+| `--slide-greenhouse` | forest green `#373` | greenhouse |
+
+Each slide picks its color by name in `index.html.tmpl` (`data-bg="forecast"`).
+A slide can also give any CSS color directly (`data-bg="#2a3d5c"`).
+
+**Text sizes** are proportions of each slide's big reading: secondary readings
+(feels like, today's high and low) 36%, supporting details (dew point,
+humidity, pressure, times) 25%, labels (slide titles, the graph legend) 21%.
+`--type-hero` sets the big reading, and everything else follows it. Slides
+with a wider reading (rain, greenhouse) and the forecast use
+`--type-hero-sm`. Long detail lines wrap a whole item at a time.
+
+The installer copies the skin over, so a reinstall replaces your edits to
+`kiosk.css`. Keep a copy of any changes.
+
 ## Install with `weectl extension install` (recommended)
 1. Create an archive that contains a single top-level directory holding the
    extension (WeeWX requires one common root directory, with `install.py` and

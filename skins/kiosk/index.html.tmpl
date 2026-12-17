@@ -28,7 +28,7 @@
         <div id="warning-header" class="kiosk-warning" style="display: none"></div>
         <!-- Shown while it's raining -->
         <div class="kiosk-warning d-none" data-show-if="rainRate">
-            Raining <span data-field="rainRate" data-decimals="2">--</span> in/h
+            Raining <span data-field="rainRate" data-decimals="2">--</span>&nbsp;in/h
             &middot; <span data-field="dayRain" data-decimals="2" data-suffix="&Prime;">--</span> today
         </div>
 
@@ -50,67 +50,66 @@
                     <div class="carousel-inner">
 
                         <!-- 1. Temperature, over the day's trend -->
-                        <div class="carousel-item active" data-carousel-slide="temperature" data-bg="#333">
+                        <div class="carousel-item active" data-carousel-slide="temperature" data-bg="current">
                             <div class="kiosk-slide">
                                 <div class="temp-graph" aria-hidden="true"></div>
                                 <div class="kiosk-hero"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
-                                <div class="kiosk-caption">feels like <span data-field="appTemp" data-decimals="0" data-suffix="&deg;">--</span></div>
+                                <div class="kiosk-caption"><span>feels like <span data-field="appTemp" data-decimals="0" data-suffix="&deg;">--</span></span></div>
                                 <div class="kiosk-detail">
-                                    dew point <span data-field="dewpoint" data-decimals="0" data-suffix="&deg;">--</span>
-                                    &middot; humidity <span data-field="outHumidity" data-decimals="0" data-suffix="%">--</span>
-                                    &middot; <span data-field="barometer" data-decimals="2">--</span> inHg
-                                    <span data-field="baromtrend" data-decimals="2" data-signed data-steady-below="0.01">--</span>
+                                    <span>dew point <span data-field="dewpoint" data-decimals="0" data-suffix="&deg;">--</span></span>
+                                    <span>humidity <span data-field="outHumidity" data-decimals="0" data-suffix="%">--</span></span>
+                                    <span><span data-field="barometer" data-decimals="2">--</span>&nbsp;inHg
+                                        <span data-field="baromtrend" data-decimals="2" data-signed data-steady-below="0.01">--</span></span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 2. Today: the same big temperature, over the day's trend -->
-                        <div class="carousel-item" data-carousel-slide="history" data-bg="#333">
+                        <div class="carousel-item" data-carousel-slide="history" data-bg="current">
                             <div class="kiosk-slide">
-                                                                <div class="temp-graph" aria-hidden="true"></div>
+                                <div class="temp-graph" aria-hidden="true"></div>
                                 <div class="kiosk-hero"><span data-field="outTemp" data-decimals="0">--</span>&deg;</div>
-                                <div class="kiosk-caption">
-                                    high <span data-field="tempHigh" data-decimals="0" data-suffix="&deg;">--</span>
-                                    &middot; low <span data-field="tempLow" data-decimals="0" data-suffix="&deg;">--</span>
-                                </div>
-                                <div class="kiosk-detail">
-                                    high at <span data-field="tempHighTime" data-time>--</span>
-                                    &middot; low at <span data-field="tempLowTime" data-time>--</span>
+                                <!-- Each value with its time beside it: a secondary-size value, a supporting-size time. -->
+                                <div class="kiosk-today">
+                                    <span class="kiosk-today-value">high <span data-field="tempHigh" data-decimals="0" data-suffix="&deg;">--</span></span>
+                                    <span class="kiosk-today-time">at <span data-field="tempHighTime" data-time>--</span></span>
+                                    <span class="kiosk-today-value">low <span data-field="tempLow" data-decimals="0" data-suffix="&deg;">--</span></span>
+                                    <span class="kiosk-today-time">at <span data-field="tempLowTime" data-time>--</span></span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 3. Rain -->
-                        <div class="carousel-item" data-carousel-slide="rain" data-bg="#737">
-                            <div class="kiosk-slide">
-                                <div class="kiosk-hero kiosk-hero-sm"><span data-field="dayRain" data-decimals="2">--</span>&Prime;</div>
-                                <div class="kiosk-caption">rain today</div>
+                        <div class="carousel-item" data-carousel-slide="rain" data-bg="precipitation">
+                            <div class="kiosk-slide kiosk-slide-sm">
+                                <div class="kiosk-hero"><span data-field="dayRain" data-decimals="2">--</span>&Prime;</div>
+                                <div class="kiosk-caption"><span>rain today</span></div>
                                 <div class="kiosk-detail d-none" data-show-if="rainRateHigh">
-                                    <span class="d-none" data-show-if="rainRate">now <span data-field="rainRate" data-decimals="2">--</span> in/h &middot; </span>
-                                    peak <span data-field="rainRateHigh" data-decimals="2">--</span> in/h
-                                    at <span data-field="rainRateHighTime" data-time>--</span>
+                                    <span class="d-none" data-show-if="rainRate">now <span data-field="rainRate" data-decimals="2">--</span>&nbsp;in/h</span>
+                                    <span>peak <span data-field="rainRateHigh" data-decimals="2">--</span>&nbsp;in/h
+                                        at <span data-field="rainRateHighTime" data-time>--</span></span>
                                 </div>
                                 <div class="kiosk-detail">
-                                    this month <span data-field="monthRain" data-decimals="2" data-suffix="&Prime;">--</span>
-                                    &middot; this year <span data-field="yearRain" data-decimals="2" data-suffix="&Prime;">--</span>
+                                    <span>this month <span data-field="monthRain" data-decimals="2" data-suffix="&Prime;">--</span></span>
+                                    <span>this year <span data-field="yearRain" data-decimals="2" data-suffix="&Prime;">--</span></span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 4. Forecast -->
-                        <div class="carousel-item" data-carousel-slide="forecast" data-bg="#337">
-                            <div class="kiosk-slide">
+                        <div class="carousel-item" data-carousel-slide="forecast" data-bg="forecast">
+                            <div class="kiosk-slide kiosk-slide-sm">
                                 <div class="kiosk-title">Forecast</div>
                                 <ul id="forecastList" class="forecast-list"></ul>
                             </div>
                         </div>
 
                         <!-- 5. Greenhouse: shown only when the station reports extraTemp1/extraHumid1 -->
-                        <div class="carousel-item" data-carousel-slide="greenhouse" data-bg="#373">
-                            <div class="kiosk-slide">
+                        <div class="carousel-item" data-carousel-slide="greenhouse" data-bg="greenhouse">
+                            <div class="kiosk-slide kiosk-slide-sm">
                                 <div class="kiosk-title">Greenhouse</div>
-                                <div class="kiosk-hero kiosk-hero-sm"><span data-field="extraTemp1" data-decimals="0">--</span>&deg;</div>
-                                <div class="kiosk-caption">humidity <span data-field="extraHumid1" data-decimals="0" data-suffix="%">--</span></div>
+                                <div class="kiosk-hero"><span data-field="extraTemp1" data-decimals="0">--</span>&deg;</div>
+                                <div class="kiosk-caption"><span>humidity <span data-field="extraHumid1" data-decimals="0" data-suffix="%">--</span></span></div>
                             </div>
                         </div>
 
