@@ -312,12 +312,13 @@ body.kiosk > main {
 }
 
 .kiosk-today-value {
-  font-size: var(--type-secondary);
+  font-size: var(--type-support);
 }
 
 /* was type-support, but that was too small for the time on a 4K screen. */
 .kiosk-today-time {
   font-size: var(--type-secondary);
+  color: var(--kiosk-text);
 }
 
 .kiosk-title {
