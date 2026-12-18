@@ -362,15 +362,15 @@ body.kiosk > main {
 }
 
 .graph-area {
-  fill: rgba(255, 255, 255, .15);
+  fill: rgba(255, 255, 255, 0.1);
 }
 
 .graph-area-feels.windchill {
-  fill: rgba(140, 205, 255, .1);
+  fill: rgba(110, 181, 236, 0.08);
 }
 
 .graph-area-feels.heatindex {
-  fill: rgba(255, 168, 100, .1);
+  fill: rgba(226, 84, 19, 0.08);
 }
 
 .graph-line {
@@ -383,6 +383,7 @@ body.kiosk > main {
 /* Wind chill (cool) or heat index (warm): a second, fainter line. */
 .graph-line-feels {
   fill: none;
+  stroke: rgba(210, 228, 245, 0.1);
   stroke-width: 3;
   stroke-dasharray: 10 8;
 }
