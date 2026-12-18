@@ -321,6 +321,11 @@ body.kiosk > main {
   color: var(--kiosk-text);
 }
 
+.kiosk-today-temp {
+  font-size: calc(var(--type-secondary) * 1.25);
+  font-weight: 700;
+}
+
 .kiosk-title {
   color: var(--kiosk-muted);
   font-size: var(--type-label);
@@ -360,6 +365,7 @@ body.kiosk > main {
 }
 
 .graph-line {
+  display: none;
   fill: none;
   stroke: rgba(210, 228, 245, .38);
   stroke-width: 3;
@@ -367,6 +373,7 @@ body.kiosk > main {
 
 /* Wind chill (cool) or heat index (warm): a second, fainter line. */
 .graph-line-feels {
+  display: none;
   fill: none;
   stroke-width: 3;
   stroke-dasharray: 10 8;
@@ -388,6 +395,7 @@ body.kiosk > main {
 /* Legend for the second line, bottom left: clear of the live dot (right)
    and the slide indicators (centre). */
 .graph-series-label {
+  display: none;
   position: absolute;
   left: 2.5%;
   bottom: 4%;
