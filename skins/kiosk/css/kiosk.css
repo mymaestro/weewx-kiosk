@@ -362,21 +362,21 @@ body.kiosk > main {
 }
 
 .graph-area {
-  fill: rgba(255, 255, 255, .05);
+  fill: rgba(255, 255, 255, .15);
 }
 
 .graph-area-feels.windchill {
-  fill: rgba(140, 205, 255, .12);
+  fill: rgba(140, 205, 255, .1);
 }
 
 .graph-area-feels.heatindex {
-  fill: rgba(255, 168, 100, .12);
+  fill: rgba(255, 168, 100, .1);
 }
 
 .graph-line {
   display: none;
   fill: none;
-  stroke: rgba(210, 228, 245, .38);
+  stroke: rgba(210, 228, 245, 0.1);
   stroke-width: 3;
 }
 
