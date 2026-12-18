@@ -318,11 +318,12 @@ body.kiosk > main {
 /* was type-support, but that was too small for the time on a 4K screen. */
 .kiosk-today-time {
   font-size: var(--type-secondary);
-  color: var(--kiosk-text);
+  color: var(--kiosk-muted);
 }
 
 .kiosk-today-temp {
   font-size: calc(var(--type-secondary) * 1.25);
+  color: var(--kiosk-text);
   font-weight: 700;
 }
 
@@ -364,6 +365,14 @@ body.kiosk > main {
   fill: rgba(255, 255, 255, .05);
 }
 
+.graph-area-feels.windchill {
+  fill: rgba(140, 205, 255, .12);
+}
+
+.graph-area-feels.heatindex {
+  fill: rgba(255, 168, 100, .12);
+}
+
 .graph-line {
   display: none;
   fill: none;
@@ -373,7 +382,6 @@ body.kiosk > main {
 
 /* Wind chill (cool) or heat index (warm): a second, fainter line. */
 .graph-line-feels {
-  display: none;
   fill: none;
   stroke-width: 3;
   stroke-dasharray: 10 8;

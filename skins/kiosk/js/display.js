@@ -331,6 +331,12 @@
 
         if (feelsPts.length > 1) {
             var fxy = feelsPts.map(function (p) { return [x(p.t), y(p[feelsKey])]; });
+            var feelsLine = smoothPath(fxy);
+            svg('path', {
+                d: feelsLine + ' L' + fxy[fxy.length - 1][0].toFixed(1) + ',' + H +
+                    ' L' + fxy[0][0].toFixed(1) + ',' + H + ' Z',
+                class: 'graph-area-feels ' + feels
+            }, s);
             svg('path', { d: smoothPath(fxy), class: 'graph-line-feels ' + feels, 'vector-effect': 'non-scaling-stroke' }, s);
             // A small legend (a word, not a number), so the second line isn't a mystery.
             var label = document.createElement('span');
